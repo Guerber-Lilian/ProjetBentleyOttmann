@@ -10,3 +10,35 @@ void ShowMessage(char * msg, int interrupt) {
 		exit(EXIT_FAILURE);
 	}
 }
+
+void viewInt(const void * i) {
+	if (i == NULL)
+		printf("NULL");
+	else
+		printf("%d", *((int*) i));
+}
+
+void freeInt(void * i) {
+	free((int*) i);
+}
+
+int intSmallerThan(const void * a, const void * b) {
+	if (*((int*) a) < *((int*) b))
+		return 1;
+	else
+		return 0;
+}
+
+int intGreaterThan(const void * a, const void * b) {
+	if (*((int*) a) > *((int*) b))
+		return 1;
+	else
+		return 0;
+}
+
+int intEqualTo(const void * a, const void * b) {
+	if (*((int*) a) == *((int*) b))
+		return 1;
+	else
+		return 0;
+}
