@@ -14,5 +14,5 @@ int main(int argc, char * argv[]) {
 
 	printf("max(%d,%d)=%d\n", a, b, max(a, b));
 
-	return 0;
+	return EXIT_SUCESS;
 }
