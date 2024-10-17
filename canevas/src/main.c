@@ -12,7 +12,7 @@ int main(int argc, char * argv[]) {
 	if (a > 5000 || b > 5000)
 		ShowMessage("The value of the parameter is too high", 1);
 
-	printf("max(%d,%d)=%d\n", a, b, max(a, b));
+	printf("min(%d,%d)=%d\n", a, b, min(a, b));
 
 	return 0;
 }
