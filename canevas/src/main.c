@@ -14,5 +14,5 @@ int main(int argc, char * argv[]) {
 
 	printf("min(%d,%d)=%d\n", a, b, min(a, b));
 
-	return 0;
+	return EXIT_SUCESS;
 }
