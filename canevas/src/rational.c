@@ -41,57 +41,77 @@ void simplify(struct Rational * r) {
 }
 
 int gt(struct Rational a, struct Rational b) {
-	// TODO
+	return a.numerator * b.denominator > a.denominator * b.numerator;
 }
 
 int lt(struct Rational a, struct Rational b) {
-	// TODO
+	return a.numerator * b.denominator < a.denominator * b.numerator;
 }
 
 int gte(struct Rational a, struct Rational b) {
-	// TODO
+	return gt(a, b) || eq(a, b);
 }
 
 int lte(struct Rational a, struct Rational b) {
-	// TODO
+	return lt(a, b) || eq(a, b);
 }
 
 int eq(struct Rational a, struct Rational b) {
-	// TODO
+	return a.numerator * b.denominator == a.denominator * b.numerator;
 }
 
 int neq(struct Rational a, struct Rational b) {
-	// TODO
+	return !eq(a, b);
 }
 
 // Pensez à simplifier le résultat.
 struct Rational radd(struct Rational a, struct Rational b) {
-	// TODO
+	// Pour deux fraction A/B et C/D, le resultat de l'addition sera A*D+C*B/2*B*D
+	set_numerator(&a, a.numerator * b.denominator + b.numerator * a.denominator);
+	set_numerator(&a, a.denominator * b.denominator);
+	simplify(&a);
+	return a;
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rsub(struct Rational a, struct Rational b) {
-	// TODO
+	// Pour deux fraction A/B et C/D, le resultat de la soustraction sera A*D-C*B/2*B*D
+	set_numerator(&a, a.numerator * b.numerator);
+	set_numerator(&a, a.denominator * b.denominator);
+	simplify(&a);
+	return a;
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
-	// TODO
+  	set_numerator(&a, a.numerator * b.numerator);
+    set_numerator(&a, a.denominator * b.denominator);
+    simplify(&a);
+    return a;
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rdiv(struct Rational a, struct Rational b) {
-	// TODO
+	set_numerator(&a, a.numerator * b.denominator);
+	set_numerator(&a, a.denominator * b.numerator);
+	simplify(&a);
+	return a;
 }
 
 struct Rational rmax(struct Rational a, struct Rational b) {
-	// TODO
+	if (gt(a, b) == 1)
+		return a;
+	else
+		return b;
 }
 
 struct Rational rmin(struct Rational a, struct Rational b) {
-	// TODO
+	if (lt(a, b) == 1)
+		return a;
+	else
+		return b;
 }
 
 void print_rational(struct Rational r) {
-	// TODO
+	printf("%lld/%lld", r.numerator, r.denominator);
 }
