@@ -7,21 +7,22 @@
 #include "util.h"
 
 long long get_numerator(struct Rational r) {
-	// TODO
+	return r.numerator;
 }
 
 long long get_denominator(struct Rational r) {
-	// TODO
+	return r.denominator;
 }
 
 void set_numerator(struct Rational * r, long long new_numerator) {
 	assert(r);
-	// TODO
+	*r = new_numerator;
 }
 
 void set_denominator(struct Rational * r, long long new_denominator) {
 	assert(r);
-	// TODO
+	ShowMessage("denum = 0", new_denominator == 0);
+	*r = new_denominator;
 }
 
 /**
@@ -32,12 +33,25 @@ void set_denominator(struct Rational * r, long long new_denominator) {
  * @return PGCD(a,b)
  */
 static long long gcd(long long a, long long b) {
-	// TODO
+	long long rest = a / b;
+		while (rest != 0) {
+			rem = a;
+			a = b;
+			b = rest;
+			rest = a / b;
+		}
+		return b;
 }
+
 
 void simplify(struct Rational * r) {
 	assert(r);
-	// TODO
+	int num = get_numerator(&r);
+	int denum = get_denominator(&r);
+	num = num / gcd;
+	denum = denum / gcd;
+	set_numerator(r, num);
+	set_denominator(r, denum);
 }
 
 int gt(struct Rational a, struct Rational b) {

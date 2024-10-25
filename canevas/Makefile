@@ -15,10 +15,10 @@ EXPE = $(SCRIPT_DIR)/expe
 JAVA_HOME = /usr/lib/jvm/java-11-openjdk-amd64
 JAVA_INCLUDES = -I$(JAVA_HOME)/include -I$(JAVA_HOME)/include/linux
 
-_DEPS = util.h rational.h list.h tree.h geometry.h algo.h
+_DEPS = util.h rational.h #list.h tree.h geometry.h algo.h
 DEPS = $(patsubst %,$(INCLUDE_DIR)/%,$(_DEPS))
 
-_OBJ= util.o rational.o list.o tree.o geometry.o algo.o
+_OBJ= util.o rational.o #list.o tree.o geometry.o algo.o
 OBJ = $(patsubst %,$(OBJ_DIR)/%,$(_OBJ))
 
 .PHONY: all run test jni expe clean delete deletetest deletelib deleteexpe cleanall memorycheck testmemorycheck
