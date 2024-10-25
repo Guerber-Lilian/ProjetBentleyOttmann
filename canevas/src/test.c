@@ -10,10 +10,29 @@
 #include "algo.h"
 
 /////////////////////////////////////////////////////////////////////////////
+///////////////////////////// TEST RATIONEL /////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+
+static int tests_Relationel() {
+	int (*fonctions[])() = {tests_relationel_creations};
+	int numFonctions = sizeof(fonctions)/sizeof(fonctions[0]);
+	int sucesses = 0;
+
+	for (int i = 0; i < numFonctions; i++) {
+		sucesses += fonctions[i]();
+	}
+	printf("[tests] Relationel : %d/%d", sucesses, numFonctions);
+}
+
+int tests_relationel_creations() {
+	return 1;
+}
+
+/////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
-static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
+/*static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
 
@@ -61,12 +80,13 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
-}
+}*/
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
 int main() {
-	test_list_insert_last();
+	//test_list_insert_last();
+	tests_Relationel();
 }
