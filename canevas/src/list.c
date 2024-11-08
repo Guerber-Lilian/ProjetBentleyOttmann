@@ -23,22 +23,24 @@ static struct list_node_t * new_list_node(void * data) {
 
 void * get_list_node_data(const struct list_node_t * node) {
 	assert(node);
-	// TODO
+	return node->data;
 }
 
 struct list_node_t * get_successor(const struct list_node_t* node) {
 	assert(node);
-	// TODO
+	return node->successor;
 }
 
 struct list_node_t * get_predecessor(const struct list_node_t * node) {
 	assert(node);
-	// TODO
+	return node->predecessor;
 }
 
 void set_list_node_data(struct list_node_t * node, void * new_data) {
 	assert(node);
-	// TODO
+	if (new_data == NULL)
+		ShowMessage("New Data cannot be NULL", 1);
+	node->data = new_data;
 }
 
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
@@ -61,12 +63,12 @@ struct list_t * new_list() {
 
 int list_is_empty(const struct list_t * L) {
 	assert(L);
-	// TODO
+	return L->size == 0;
 }
 
 unsigned int get_list_size(const struct list_t * L) {
 	assert(L);
-	// TODO
+	return L->size;
 }
 
 struct list_node_t * get_list_head(const struct list_t * L) {
@@ -81,12 +83,12 @@ struct list_node_t * get_list_tail(const struct list_t * L) {
 
 void increase_list_size(struct list_t * L) {
 	assert(L);
-	// TODO
+	L->size++;
 }
 
 void decrease_list_size(struct list_t * L) {
 	assert(L);
-	// TODO
+	L->size--;
 }
 
 void set_list_size(struct list_t * L, unsigned int new_size) {
@@ -101,12 +103,20 @@ void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 	assert(L);
-	// TODO
+	L->tail = new_tail;
 }
 
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
 	assert(L);
-	// TODO
+
+	while( L->tail != NULL) {
+		struct list_node_t *temp = L->head->successor;
+		if (freeData != NULL)
+			freeData(L->head->data);
+		free(L->head);
+		L->head = temp;
+	}
+
 }
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
@@ -121,13 +131,25 @@ void list_insert_first(struct list_t * L, void * data) {
 
 void list_insert_last(struct list_t * L, void * data) {
 	assert(L);
-	// TODO
+	struct list_node_t *last = new_list_node(data);
+	last->predecessor = L->tail;
+	last->successor = NULL;
+
+	L->tail->successor = last;
+
+	increase_list_size(L);
 }
 
 void list_insert_after(struct list_t * L, void * data, struct list_node_t * node) {
 	assert(L);
 	assert(node);
-	// TODO
+	struct list_node_t *after = new_list_node(data);
+	after->successor = node->successor;
+	after->predecessor = node;
+
+	node->successor = after;
+
+	increase_list_size(L);
 }
 
 void * list_remove_first(struct list_t * L) {
@@ -145,16 +167,24 @@ void * list_remove_last(struct list_t * L) {
 void * list_remove_node(struct list_t * L, struct list_node_t * node) {
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
-	// TODO
+
 }
 
 struct list_node_t * list_find_node(struct list_t * L, void * data) {
 	assert(L);
-	// TODO
+	struct list_node_t *findnode = L->head;
+	while (findnode != NULL) {
+		if (findnode->data == data)
+			return findnode;
+		findnode = findnode->successor;
+	}
+	return NULL;
 }
 
 void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2) {
 	assert(node1);
 	assert(node2);
-	// TODO
+	void * nodetemp = node1->data;
+	node1->data = node2->data;
+	node2->data = nodetemp;
 }
