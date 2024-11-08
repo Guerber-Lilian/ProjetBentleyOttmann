@@ -18,7 +18,11 @@
  * @return le nouveau nœud créé
  */
 static struct list_node_t * new_list_node(void * data) {
-	// TODO
+	struct list_node_t *node=(struct list_node_t *) malloc(sizeof(struct list_node_t));
+	node->data=data;
+	node->predecessor=NULL;
+	node->successor=NULL;
+	return node;
 }
 
 void * get_list_node_data(const struct list_node_t * node) {
@@ -43,12 +47,12 @@ void set_list_node_data(struct list_node_t * node, void * new_data) {
 
 void set_successor(struct list_node_t * node, struct list_node_t * new_successor) {
 	assert(node);
-	// TODO
+	node->successor=new_successor;
 }
 
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {
 	assert(node);
-	// TODO
+	node->predecessor=new_predecessor;
 }
 
 /********************************************************************
@@ -56,7 +60,11 @@ void set_predecessor(struct list_node_t * node, struct list_node_t * new_predece
  ********************************************************************/
 
 struct list_t * new_list() {
-	// TODO
+	struct list_t *res=(struct list_t *) malloc(sizeof(struct list_t));
+	res->head=NULL;
+	res->size=0;
+	res->tail=NULL;
+	return  res;
 }
 
 int list_is_empty(const struct list_t * L) {
