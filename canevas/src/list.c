@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <tree.h>
 
 #include "util.h"
 
@@ -81,12 +82,12 @@ unsigned int get_list_size(const struct list_t * L) {
 
 struct list_node_t * get_list_head(const struct list_t * L) {
 	assert(L);
-	// TODO
+	return L->head;
 }
 
 struct list_node_t * get_list_tail(const struct list_t * L) {
 	assert(L);
-	// TODO
+	return L->tail;
 }
 
 void increase_list_size(struct list_t * L) {
@@ -101,12 +102,12 @@ void decrease_list_size(struct list_t * L) {
 
 void set_list_size(struct list_t * L, unsigned int new_size) {
 	assert(L);
-	// TODO
+	L->size=new_size;
 }
 
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 	assert(L);
-	// TODO
+	L->head=new_head;
 }
 
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
@@ -129,12 +130,16 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	assert(L);
-	// TODO
+    //TODO
 }
 
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
-	// TODO
+	struct list_node_t * first = new_list_node(data);
+	first->successor=L->head;
+	first->predecessor=NULL;
+	L->head->predecessor = first;
+	increase_list_size(L);
 }
 
 void list_insert_last(struct list_t * L, void * data) {
@@ -163,19 +168,38 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 void * list_remove_first(struct list_t * L) {
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
-	// TODO
+	void *data=L->head->data;
+	struct list_node_t *temp = L->head;
+	L->head=L->head->successor;
+	temp->successor=NULL;
+	free(temp);
+	return data;
 }
 
 void * list_remove_last(struct list_t * L) {
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
-	// TODO
+	void *data= L->tail->data;
+	struct list_node_t *temp = L->tail;
+	L->tail=L->tail->predecessor;
+	temp->predecessor=NULL;
+	free(temp);
+	return data;
 }
 
 void * list_remove_node(struct list_t * L, struct list_node_t * node) {
+/* il pourrais y avoir un probléme avec les si l'on supprime un elm en tête ou en queue
+ * a voir lors des test*/
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
-
+	struct list_node_t *temp = node;
+	void *data = node->data;
+	node->predecessor->successor=node->successor;
+	node->successor->predecessor = temp->predecessor;
+	temp->successor=NULL;
+	temp->predecessor=NULL;
+	free(temp);
+	return data;
 }
 
 struct list_node_t * list_find_node(struct list_t * L, void * data) {
