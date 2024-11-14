@@ -7,10 +7,7 @@
     <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
     <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
-<<<<<<< HEAD
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexRemoved" />
-=======
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
   </component>
   <component name="CMakeProjectFlavorService">
     <option name="flavorId" value="CMakePlainProjectFlavor" />
@@ -39,40 +36,14 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-<<<<<<< HEAD
-    <list default="true" id="7ebf7e82-fd9d-41f6-9c85-b825b2708dec" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+    <list default="true" id="4b891d08-ee26-49cb-9a33-9f6fb6e5a6be" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
-=======
-    <list default="true" id="d9f06590-4a50-4c96-9b5b-22b6e39a22c6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/ProjectSettings.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/VSWorkspaceState.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/FileContentIndex/3152d7f7-5e0d-4ca3-b9ab-ed50a2e0f82c.vsidx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/.wsuo" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/Browse.VC.db" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/Solution.VC.db" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/12af0c7c4b68da9a/GEOMETRY.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/1dcf5fb591ee6599/UTIL.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/36b91100c55ad39/GEOMETRY.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/3b2c06e06bb8a89b/RATIONAL.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/71e4c3136e5217fc/MAIN.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/7f8ac6f6f911c91e/ALGO.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/a01dd36ddd92e7fd/TEST.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/af6e91107566f87a/APPLICATION_INTERSECTIONS.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/b276b4d23ba24ecc/VCTMP13880_631084.RATIONAL.00000000.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/canevas/v17/ipch/AutoPCH/dcdbbe1529481da1/LIST.ipch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.vs/slnx.sqlite" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-<<<<<<< HEAD
-=======
-      <change beforePath="$PROJECT_DIR$/obj/expe.o" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/obj/main.o" beforeDir="false" />
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/list.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/list.o" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/test.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/test.o" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/runtest.exe" beforeDir="false" afterPath="$PROJECT_DIR$/runtest.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/list.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/list.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/test.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,25 +61,6 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-<<<<<<< HEAD
-=======
-  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPENED",
-    "assignee": {
-      "type": "org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue",
-      "username": "kilanijo1u",
-      "fullname": "Joli IlianeAntonin"
-    }
-  }
-}]]></component>
-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "first": "https://gitlab.univ-lorraine.fr/kilanijo1u/projet-de-synthese-ij-lg.git",
-    "second": "cf3ec607-33df-43e0-a107-b2f690b9e834"
-  }
-}]]></component>
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
   <component name="MakefileLocalSettings">
     <option name="availableProjects">
       <map>
@@ -143,15 +95,9 @@
     <option name="productBranch" value="Classic" />
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
-<<<<<<< HEAD
-  "associatedIndex": 3
+  "associatedIndex": 5
 }]]></component>
-  <component name="ProjectId" id="2oZ22Xio4oTUJjCnwjf7H5cr3s0" />
-=======
-  "associatedIndex": 8
-}]]></component>
-  <component name="ProjectId" id="2oYwZLYVaEnT7fjTcYgW5Dhy9Mm" />
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
+  <component name="ProjectId" id="2orAwo9NmvWbUxrkZyIck1rOk0P" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -166,20 +112,12 @@
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "git-widget-placeholder": "main",
-<<<<<<< HEAD
     "last_opened_file_path": "C:/Users/lilia/projet-de-synthese-ij-lg/canevas",
-=======
-    "last_opened_file_path": "C:/Users/iliane/projet-de-synthese-ij-lg/canevas",
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-<<<<<<< HEAD
-    "settings.editor.selected.configurable": "editor.preferences.inline.completion",
-=======
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -249,11 +187,7 @@
         <option name="CLION.COMPOUND.BUILD" enabled="true" />
       </method>
     </configuration>
-<<<<<<< HEAD
-    <configuration name="test" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="canevas" TARGET_NAME="test" CONFIG_NAME="test" version="1" RUN_PATH="runtest">
-=======
     <configuration name="test" type="CLionNativeAppRunConfigurationType" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="canevas" TARGET_NAME="test" CONFIG_NAME="test" version="1">
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
       <method v="2">
         <option name="CLION.COMPOUND.BUILD" enabled="true" />
       </method>
@@ -283,39 +217,26 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-<<<<<<< HEAD
-      <changelist id="7ebf7e82-fd9d-41f6-9c85-b825b2708dec" name="Changes" comment="" />
-      <created>1731062570355</created>
+      <changelist id="4b891d08-ee26-49cb-9a33-9f6fb6e5a6be" name="Changes" comment="" />
+      <created>1731617561187</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1731062570355</updated>
-      <workItem from="1731062571527" duration="2301000" />
-=======
-      <changelist id="d9f06590-4a50-4c96-9b5b-22b6e39a22c6" name="Changes" comment="" />
-      <created>1731059871406</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1731059871406</updated>
-      <workItem from="1731059872538" duration="4596000" />
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
+      <updated>1731617561187</updated>
+      <workItem from="1731617562259" duration="8498000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-<<<<<<< HEAD
-=======
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
-          <url>file://$PROJECT_DIR$/src/util.c</url>
-          <line>10</line>
+          <url>file://$PROJECT_DIR$/src/rational.c</url>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
->>>>>>> a41e9ef14bc5214f57e79ef16281003c8167601c
 </project>

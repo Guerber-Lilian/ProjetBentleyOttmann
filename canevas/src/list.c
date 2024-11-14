@@ -130,15 +130,21 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	assert(L);
-    //TODO
+	struct list_node_t *temp = L->head;
+	while( temp != NULL) {
+		if (viewData != NULL)
+			viewData(temp->data);
+		temp=temp->successor;
+	}
 }
+
 
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	struct list_node_t * first = new_list_node(data);
 	first->successor=L->head;
 	first->predecessor=NULL;
-	L->head->predecessor = first;
+	L->head = first;
 	increase_list_size(L);
 }
 
@@ -173,6 +179,7 @@ void * list_remove_first(struct list_t * L) {
 	L->head=L->head->successor;
 	temp->successor=NULL;
 	free(temp);
+	decrease_list_size(L);
 	return data;
 }
 
@@ -184,6 +191,7 @@ void * list_remove_last(struct list_t * L) {
 	L->tail=L->tail->predecessor;
 	temp->predecessor=NULL;
 	free(temp);
+	decrease_list_size(L);
 	return data;
 }
 
@@ -192,13 +200,24 @@ void * list_remove_node(struct list_t * L, struct list_node_t * node) {
  * a voir lors des test*/
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
+	if(node->predecessor==NULL) {
+		L->head=L->head->successor;
+		L->head->predecessor=NULL;
+	}
+	if(node->successor==NULL) {
+		L->tail=L->tail->predecessor;
+		L->tail->successor=NULL;
+	}
 	struct list_node_t *temp = node;
 	void *data = node->data;
-	node->predecessor->successor=node->successor;
-	node->successor->predecessor = temp->predecessor;
-	temp->successor=NULL;
-	temp->predecessor=NULL;
+	if(node->predecessor!=NULL && node->successor!=NULL) {
+		node->predecessor->successor=node->successor;
+		node->successor->predecessor = temp->predecessor;
+		temp->successor=NULL;
+		temp->predecessor=NULL;
+	}
 	free(temp);
+	decrease_list_size(L);
 	return data;
 }
 
