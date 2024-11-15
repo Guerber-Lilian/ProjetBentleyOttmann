@@ -8,6 +8,7 @@
 #include "tree.h"
 #include "geometry.h"
 #include "algo.h"
+#include "../include/list.h"
 
 /////////////////////////////////////////////////////////////////////////////
 ///////////////////////////// TEST RATIONEL /////////////////////////////////
@@ -26,7 +27,6 @@ static void tests_Relationnel_Conditionnel(struct Rational a, struct Rational b)
 	// 1/2 <= 4/3
 	if (gte(a, b) != 0 || lte(a, b) != 1 || neq(a, b) != 1)
 		ShowMessage("Exception found in Conditional composite", 1);
-
 }
 
 static void tests_Relationnel_Simplifier() {
@@ -134,9 +134,73 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
-	printf("All good");
+}
+static struct list_node_t * new_list_node(void * data) {
+	struct list_node_t *node=(struct list_node_t *) malloc(sizeof(struct list_node_t));
+	if(node==NULL){
+		ShowMessage("Exception found in test_new_list_node",1);
+		return NULL;
+	}
+	node->data=data;
+	node->predecessor=NULL;
+	node->successor=NULL;
+	return node;
 }
 
+/////////////////////////
+static void test_new_list_node(void *data) {
+	struct list_node_t *new = new_list_node(data);
+	if(new==NULL){
+		ShowMessage("Exception found in test_new_list_node",1);
+		return;
+	}
+	if(new->data!=data)
+		ShowMessage("Exception found in test_new_list_node",1);
+	if(new->predecessor!=NULL)
+		ShowMessage("Exception found in test_new_list_node",1);
+	if(new->successor!=NULL)
+		ShowMessage("Exception found in test_new_list_node",1);
+	free(new);
+	}
+
+void test_set_successor(struct list_node_t * node, struct list_node_t * new_successor){
+	set_successor(node,new_successor);
+	if(node->successor!=new_successor)
+		ShowMessage("Exception found in test_set_successor",1);
+}
+
+void test_new_list() {
+	struct list_t *new = new_list();
+	if(new==NULL) {
+		ShowMessage("Exception found in test_new_list",1);
+		return;
+	}
+	if(new->head!=NULL)
+		ShowMessage("Exception found in test_new_list",1);
+	if(new->tail!=NULL)
+		ShowMessage("Exception found in test_new_list",1);
+	if(new->size!=0)
+		ShowMessage("Exception found in test_new_list",1);
+	free(new);
+}
+
+void test_list_insert_first(struct list_t * L, void * data) {
+	unsigned size=L->size;
+	struct list_node_t *stockhead = L->head;
+	list_insert_first(L,data);
+	if(size+1!=L->size)
+		ShowMessage("Exception found in test_insert_first1",1);
+	if(L->size==1) {
+		if(L->head!=L->tail)
+			ShowMessage("Exception found in test_insert_first2",1);
+	}
+	if(L->head->data!=data)
+		ShowMessage("Exception found in test_insert_first3",1);
+	if(L->head->successor!=stockhead)
+		ShowMessage("Exception found in test_insert_first4",1);
+	if(L->head->predecessor!=NULL)
+		ShowMessage("Exception found in test_insert_first5",1);
+}
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -144,4 +208,28 @@ void test_list_insert_last() {
 int main() {
 	//test_list_insert_last();
 	tests_Relationnel();
+	//test_list;
+	void *data1=(void*) 5;
+	void *data2=(void*) 3;
+	void *data3=(void*) new_list_node(data1);
+	struct list_node_t *liste1=new_list_node(data1);
+	struct list_node_t *liste2=new_list_node(data2);
+	struct list_node_t *liste3=new_list_node(data3);
+	struct list_t *listecomplete =new_list();
+	set_list_head(listecomplete,liste1);
+	set_list_tail(listecomplete,liste2);
+	listecomplete->head->successor=liste3;
+	listecomplete->tail->predecessor=liste3;
+	listecomplete->size=3;
+	test_new_list_node(data1);
+	test_new_list_node(data3);
+	test_new_list_node(NULL);
+	test_set_successor(liste1,liste2);
+	test_set_successor(liste1,NULL);
+	test_new_list();
+	test_list_insert_first(listecomplete,data1);
+	free(liste1);
+	free(liste2);
+
+	return 0;
 }
