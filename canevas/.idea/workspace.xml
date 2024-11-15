@@ -9,9 +9,6 @@
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexRemoved" />
   </component>
-  <component name="CMakeProjectFlavorService">
-    <option name="flavorId" value="CMakePlainProjectFlavor" />
-  </component>
   <component name="CMakeRunConfigurationManager">
     <generated>
       <config projectName="canevas" targetName="cleanall" />
@@ -30,20 +27,32 @@
       <config projectName="canevas" targetName="jni" />
     </generated>
   </component>
-  <component name="CMakeSettings">
-    <configurations>
-      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
-    </configurations>
-  </component>
   <component name="ChangeListManager">
-    <list default="true" id="4b891d08-ee26-49cb-9a33-9f6fb6e5a6be" name="Changes" comment="">
+    <list default="true" id="8093a342-2298-4a38-b016-78115df43c45" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/obj/list.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/list.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/obj/test.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/test.o" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/runtest.exe" beforeDir="false" afterPath="$PROJECT_DIR$/runtest.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/list.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/list.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/test.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/input" beforeDir="false" afterPath="$PROJECT_DIR$/data/input" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/input_ui" beforeDir="false" afterPath="$PROJECT_DIR$/data/input_ui" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/algo.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/algo.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/application_Intersections.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/application_Intersections.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/geometry.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/geometry.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/list.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/list.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/rational.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/rational.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/tree.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/tree.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/include/util.h" beforeDir="false" afterPath="$PROJECT_DIR$/include/util.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/java/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/java/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/java/application/Intersections.java" beforeDir="false" afterPath="$PROJECT_DIR$/java/application/Intersections.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/java/application/MyMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/java/application/MyMain.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/java/application/UserInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/java/application/UserInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/list.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/rational.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/test.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/util.o" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/runtest.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/generate_collection.sh" beforeDir="false" afterPath="$PROJECT_DIR$/script/generate_collection.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/generate_instance.sh" beforeDir="false" afterPath="$PROJECT_DIR$/script/generate_instance.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script/run_experiments.sh" beforeDir="false" afterPath="$PROJECT_DIR$/script/run_experiments.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,9 +104,9 @@
     <option name="productBranch" value="Classic" />
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5
+  "associatedIndex": 8
 }]]></component>
-  <component name="ProjectId" id="2orAwo9NmvWbUxrkZyIck1rOk0P" />
+  <component name="ProjectId" id="2osPxhO6D6xr6cKBwj1SrijN58z" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -113,10 +122,6 @@
     "cidr.known.project.marker": "true",
     "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/Users/lilia/projet-de-synthese-ij-lg/canevas",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
@@ -217,26 +222,16 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="4b891d08-ee26-49cb-9a33-9f6fb6e5a6be" name="Changes" comment="" />
-      <created>1731617561187</created>
+      <changelist id="8093a342-2298-4a38-b016-78115df43c45" name="Changes" comment="" />
+      <created>1731655557247</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1731617561187</updated>
-      <workItem from="1731617562259" duration="8498000" />
+      <updated>1731655557247</updated>
+      <workItem from="1731655558355" duration="185000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
-          <url>file://$PROJECT_DIR$/src/rational.c</url>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
