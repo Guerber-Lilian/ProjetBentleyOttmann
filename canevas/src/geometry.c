@@ -18,12 +18,12 @@ struct Rational get_x(const struct Point * p) {
 
 struct Rational get_y(const struct Point * p) {
 	assert(p);
-	// TODO
+	return p->y;
 }
 
 void set_x(struct Point * p, struct Rational new_x) {
 	assert(p);
-	// TODO
+	p->x = new_x;
 }
 
 void set_y(struct Point * p, struct Rational new_y) {
@@ -37,12 +37,16 @@ void print_point(const void * p) {
 }
 
 struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2) {
-	// TODO
+	struct Segment * newSegment = (struct Segment *) malloc(sizeof(struct Segment));
+	set_endpoint1(newSegment, endpoint1);
+	set_endpoint2(newSegment, endpoint2);
+
+	return newSegment;
 }
 
 void free_segment(void * s) {
 	assert(s);
-	// TODO
+	free(s);
 }
 
 struct Point * get_endpoint1(const struct Segment * s) {
@@ -58,13 +62,13 @@ struct Point * get_endpoint2(const struct Segment * s) {
 void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
-	// TODO
+	s->endpoint1 = new_endpoint;
 }
 
 void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
-	// TODO
+	s->endpoint2 = new_endpoint;
 }
 
 void print_segment(const void * s) {
@@ -185,6 +189,12 @@ int do_intersect(const struct Segment * s1, const struct Segment * s2) {
 struct Point * get_intersection_point(const struct Segment * s1, const struct Segment * s2) {
 	assert(s1);
 	assert(s2);
+	if (do_intersect(s1, s2) == 0)
+		return NULL;
+	if (get_endpoint1(s1) == get_endpoint1(s2) || get_endpoint1(s1) == get_endpoint2(s2) || get_endpoint2(s1) == get_endpoint2(s2) || get_endpoint2(s1) == get_endpoint1(s2))
+		ShowMessage("Deux evenements ne peut pas etre sur le meme point", 1);
+
+	struct Point intersection_point;
 
 	// TODO
 }
