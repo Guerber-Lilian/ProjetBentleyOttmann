@@ -336,7 +336,7 @@ void test_insert() {
 ///////////////////////////////////////////////////////////////////////
 
 int main() {
-	//test_list_insert_last();
+	//tests_Relationnel
 	tests_Relationnel();
 	//test_list;
 	test_setter();
