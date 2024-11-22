@@ -116,7 +116,7 @@ static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	return 1;
 }
 
-void test_list_insert_last() {
+/*void test_list_insert_last() {
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
 	int * i3 = malloc(sizeof(int));
@@ -134,7 +134,7 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
-}
+}*/
 static struct list_node_t * new_list_node(void * data) {
 	struct list_node_t *node=(struct list_node_t *) malloc(sizeof(struct list_node_t));
 	if(node==NULL){
@@ -342,7 +342,15 @@ int main() {
 	test_setter();
 	test_getter();
 	test_new_list();
+<<<<<<< HEAD
 	test_insert();
 	test_new_node();
+=======
+	test_list_insert_first(listecomplete,data1);
+	free(liste1);
+	free(liste2);
+	printf("Run clean");
+
+>>>>>>> fbd5ddea98cfbddefce0675da41057c969996e25
 	return 0;
 }
