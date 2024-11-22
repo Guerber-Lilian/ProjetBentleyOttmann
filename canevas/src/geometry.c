@@ -194,7 +194,28 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	if (get_endpoint1(s1) == get_endpoint1(s2) || get_endpoint1(s1) == get_endpoint2(s2) || get_endpoint2(s1) == get_endpoint2(s2) || get_endpoint2(s1) == get_endpoint1(s2))
 		ShowMessage("Deux evenements ne peut pas etre sur le meme point", 1);
 
-	struct Point intersection_point;
+	// Calcul equation du segment s1 de forme y = a*x + b
+	struct Rational a_numerator = rsub(s1->endpoint1->y, s1->endpoint2->y); // y1-y2
+	struct Rational a_denumerator = rsub(s1->endpoint1->x, s1->endpoint2->y); // x1-x2
 
+	struct Rational a = rdiv(a_numerator, a_denumerator); // a = y1-y2/x1-x2
+
+	struct Rational b = rsub(s1->endpoint1->y, rmul(a, s1->endpoint1->x)); // y = ax + b ==> b = y - ax
+
+	// Calcul equation du segment s2 de forme y = c*x + d
+	struct Rational c_numerator = rsub(s2->endpoint1->y, s2->endpoint2->y); // y1-y2
+	struct Rational c_denumerator = rsub(s2->endpoint1->x, s2->endpoint2->y); // x1-x2
+
+	struct Rational c = rdiv(c_numerator, c_denumerator); // c = y1-y2/x1-x2
+
+	struct Rational d = rsub(s2->endpoint1->y, rmul(c, s2->endpoint1->x)); // y = cx + d ==> d = y - cx
+
+	// Calcul point intersection
+	struct Rational intersection_x = rdiv(rsub(d,c), rsub(a,b));
+	struct Rational intersection_y = radd(rmul(a, intersection_x), c);
+
+	struct Point *intersection_point = new_point(intersection_x, intersection_y);
+
+	return intersection_point;
 	// TODO
 }

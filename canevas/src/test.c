@@ -86,7 +86,7 @@ static int tests_Relationnel() {
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
-static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
+/*static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
 
@@ -114,7 +114,7 @@ static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 		i--;
 	}
 	return 1;
-}
+}*/
 
 /*void test_list_insert_last() {
 	int * i1 = malloc(sizeof(int));
@@ -336,21 +336,13 @@ void test_insert() {
 ///////////////////////////////////////////////////////////////////////
 
 int main() {
-	//test_list_insert_last();
+	//tests_Relationnel
 	tests_Relationnel();
 	//test_list;
 	test_setter();
 	test_getter();
 	test_new_list();
-<<<<<<< HEAD
 	test_insert();
 	test_new_node();
-=======
-	test_list_insert_first(listecomplete,data1);
-	free(liste1);
-	free(liste2);
-	printf("Run clean");
-
->>>>>>> fbd5ddea98cfbddefce0675da41057c969996e25
 	return 0;
 }

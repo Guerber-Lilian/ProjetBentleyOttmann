@@ -36,8 +36,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7eb03a88-7c1d-4f11-9c4a-88b5eed45092" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/obj/geometry.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/geometry.o" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/algo.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/algo.o" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/test.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/test.o" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/runtest.exe" beforeDir="false" afterPath="$PROJECT_DIR$/runtest.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/algo.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/algo.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/geometry.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/geometry.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/test.c" afterDir="false" />
     </list>
@@ -108,7 +112,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "Merging main",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/Users/lilia/projet-de-synthese-ij-lg/canevas",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
