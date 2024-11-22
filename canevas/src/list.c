@@ -151,11 +151,14 @@ void list_insert_first(struct list_t * L, void * data) {
 	first->predecessor=NULL;
 
 	// Mise a jour de la tete précédente
-	L->head->predecessor = first;
+	if(L->size!=0)
+		L->head->predecessor = first;
 
 	// Mise a jour de la liste
 	L->head = first;
 	increase_list_size(L);
+	if(L->size==1)
+		L->tail=L->head;
 }
 
 void list_insert_last(struct list_t * L, void * data) {
@@ -166,11 +169,14 @@ void list_insert_last(struct list_t * L, void * data) {
 	last->successor = NULL;
 
 	// Mise a jour de la tete précédente
-	L->tail->successor = last;
+	if(L->size!=0)
+		L->tail->successor = last;
 
 	// Mise a jour de la liste
 	L->tail = last;
 	increase_list_size(L);
+	if(L->size==1)
+		L->head=L->tail;
 }
 
 void list_insert_after(struct list_t * L, void * data, struct list_node_t * node) {
