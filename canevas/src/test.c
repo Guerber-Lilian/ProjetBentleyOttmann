@@ -86,7 +86,7 @@ static int tests_Relationnel() {
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
-/*static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
+static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
 
@@ -114,9 +114,9 @@ static int tests_Relationnel() {
 		i--;
 	}
 	return 1;
-}*/
+}
 
-/*void test_list_insert_last() {
+void test_list_insert_last() {
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
 	int * i3 = malloc(sizeof(int));
@@ -134,7 +134,7 @@ static int tests_Relationnel() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
-}*/
+}
 static struct list_node_t * new_list_node(void * data) {
 	struct list_node_t *node=(struct list_node_t *) malloc(sizeof(struct list_node_t));
 	if(node==NULL){
@@ -214,7 +214,141 @@ void test_new_list() {
 		ShowMessage("Exception found in test_new_list",1);
 	free(new);
 }
-
+void test_get_list_size() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	struct list_t * L = new_list();
+	if(get_list_size(L)!=0)
+		ShowMessage("Exception found in test_get_list_size",1);
+	list_insert_last(L,i1);
+	if(get_list_size(L)!=1)
+		ShowMessage("Exception found in test_get_list_size",1);
+	list_insert_last(L,i2);
+	if(get_list_size(L)!=2)
+		ShowMessage("Exception found in test_get_list_size",1);
+	list_insert_last(L,i3);
+	if(get_list_size(L)!=3)
+		ShowMessage("Exception found in test_get_list_size",1);
+	printf("serpent");
+}
+void test_get_list_head() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	struct list_t *L=new_list();
+	if(get_list_head(L)!=NULL)
+		ShowMessage("Exception found in test_get_list_head",1);
+	list_insert_first(L,i1);
+	if(get_list_node_data(get_list_head(L))!=i1)
+		ShowMessage("Exception found in test_get_list_head",1);
+	list_insert_first(L,i2);
+	if(get_list_node_data(get_list_head(L))!=i2)
+		ShowMessage("Exception found in test_get_list_head",1);
+	list_insert_first(L,i3);
+	if(get_list_node_data(get_list_head(L))!=i3)
+		ShowMessage("Exception found in test_get_list_head",1);
+	printf("noel");
+}
+void test_get_list_tail() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	struct list_t *L=new_list();
+	if(get_list_tail(L)!=NULL)
+		ShowMessage("Exception found in test_get_list_tail",1);
+	list_insert_last(L,i1);
+	if(get_list_node_data(get_list_tail(L))!=i1)
+		ShowMessage("Exception found in test_get_list_tail",1);
+	list_insert_last(L,i2);
+	if(get_list_node_data(get_list_tail(L))!=i2)
+		ShowMessage("Exception found in test_get_list_tail",1);
+	list_insert_last(L,i3);
+	if(get_list_node_data(get_list_tail(L))!=i3)
+		ShowMessage("Exception found in test_get_list_tail",1);
+	printf("christmas");
+}
+void test_increase_list_size() {
+	struct list_t *L=new_list();
+	increase_list_size(L);
+	if(L->size!=1)
+		ShowMessage("Exception found in test_increase_list_size",1);
+	increase_list_size(L);
+	if(L->size!=2)
+		ShowMessage("Exception found in test_increase_list_size",1);
+	printf("tree");
+}
+void test_decrease_list_size() {
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	struct list_t *L=new_list();
+	list_insert_last(L,i1);
+	list_insert_last(L,i2);
+	decrease_list_size(L);
+	if(L->size!=1)
+		ShowMessage("Exception found in test_decrease_list_size",1);
+	decrease_list_size(L);
+	if(L->size!=0)
+		ShowMessage("Exception found in test_decrease_list_size",1);
+	printf("gift");
+}
+void test_set_list_size() {
+	struct list_t *L=new_list();
+	set_list_size(L,5);
+	if(L->size!=5)
+		ShowMessage("Exception found in test_set_list_size",1);
+	set_list_size(L,0);
+	if(L->size!=0)
+		ShowMessage("Exception found in test_set_list_size",1);
+	printf("lutin");
+}
+void test_set_list_head() {
+	struct list_t *L=new_list();
+	struct list_t *L1=new_list();
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	struct list_node_t *n1=new_list_node(i1);
+	struct list_node_t *n2=new_list_node(i1);
+	set_list_head(L,n1);
+	if(L->head!=n1)
+		ShowMessage("Exception found in test_set_list_head",1);
+	list_insert_last(L1,i1);
+	set_list_head(L,n2);
+	if(L->head!=n2)
+		ShowMessage("Exception found in test_set_list_head",1);
+	printf("reine");
+}
+void test_set_list_tail() {
+	struct list_t *L=new_list();
+	struct list_t *L1=new_list();
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	struct list_node_t *n1=new_list_node(i1);
+	struct list_node_t *n2=new_list_node(i1);
+	set_list_tail(L,n1);
+	if(L->tail!=n1)
+		ShowMessage("Exception found in test_set_list_tail",1);
+	list_insert_last(L1,i1);
+	set_list_tail(L,n2);
+	if(L->tail!=n2)
+		ShowMessage("Exception found in test_set_list_head",1);
+	printf("snow");
+}
 void test_list_insert_first(struct list_t * L, void * data) {
 	unsigned size=L->size;
 	struct list_node_t *stockhead = L->head;
@@ -323,6 +457,7 @@ void test_insert() {
 	test_list_insert_lastt(listlast,data2);
 	test_list_insert_lastt(listlast,data1);
 	test_list_insert_lastt(listlast,data3);
+	test_list_insert_last();
 	//test_list_insert_after(listlast,data4,listlast->head);
 	free(listlast);
 	struct list_t *listafter = new_list();
@@ -344,5 +479,13 @@ int main() {
 	test_new_list();
 	test_insert();
 	test_new_node();
+	test_get_list_size();
+	test_get_list_head();
+	test_get_list_tail();
+	test_decrease_list_size();
+	test_increase_list_size();
+	test_set_list_size();
+	test_set_list_head();
+	test_set_list_tail();
 	return 0;
 }

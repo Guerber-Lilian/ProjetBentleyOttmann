@@ -97,7 +97,7 @@ int segment_precedes(const struct Segment * s1, const struct Segment * s2, struc
 		   lte(x0, rmax(get_x(get_endpoint1(s1)), get_x(get_endpoint2(s1)))));
 	assert(lte(rmin(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2))), x0) &&
 		   lte(x0, rmax(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2)))));
-
+	return 0;
 }
 
 /**
@@ -224,5 +224,5 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	struct Point *intersection_point = new_point(intersection_x, intersection_y);
 
 	return intersection_point;
-	// TODO
+
 }
