@@ -45,14 +45,15 @@ static long long gcd(long long a, long long b) {
 
 void simplify(struct Rational * r) {
 	assert(r);
-	if (r->denominator < 0) {
-		set_numerator(r, -r->numerator);
-		set_denominator(r, -r->denominator);
-	}
 
-	long long gcdr = gcd(llabs(r->numerator), llabs(r->denominator));
-	set_numerator(r, r->numerator/gcdr);
-	set_denominator(r, r->denominator/gcdr);
+		if (r->denominator < 0) {
+			set_numerator(r, -r->numerator);
+			set_denominator(r, -r->denominator);
+		}
+
+		long long gcdr = gcd(llabs(r->numerator), llabs(r->denominator));
+		set_numerator(r, r->numerator/gcdr);
+		set_denominator(r, r->denominator/gcdr);
 }
 
 int gt(struct Rational a, struct Rational b) {
@@ -116,17 +117,18 @@ struct Rational rdiv(struct Rational a, struct Rational b) {
 struct Rational rmax(struct Rational a, struct Rational b) {
 	if (gt(a, b) == 1)
 		return a;
-	else
-		return b;
+	return b;
 }
 
 struct Rational rmin(struct Rational a, struct Rational b) {
 	if (lt(a, b) == 1)
 		return a;
-	else
-		return b;
+	return b;
 }
 
 void print_rational(struct Rational r) {
-	printf("%lld/%lld", r.numerator, r.denominator);
+	simplify(&r);
+	printf("%lld", r.numerator);
+	if (r.denominator != 1 && r.numerator != 0)
+		printf("/%lld", r.denominator);
 }

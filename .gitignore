@@ -13,3 +13,5 @@ canevas/.idea/
 *.o
 canevas/runtest.exe
 canevas/.idea/workspace.xml
+*.xml
+
