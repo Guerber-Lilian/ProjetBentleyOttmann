@@ -137,9 +137,9 @@ static void tests_Reationnel_Print() {
 	struct Rational e; set_numerator(&e, 12); set_denominator(&e, 1);
 
 	printf("Tests print Relationnel :\n");
-	printf("a 1/2    : "); print_rational(a); printf("\n");
+	printf("a 1/2    : "); print_rational(a); printf("    | ");
 	printf("b 0      : "); print_rational(b); printf("\n");
-	printf("c 271/61 : "); print_rational(c); printf("\n");
+	printf("c 271/61 : "); print_rational(c); printf(" | ");
 	printf("d -5/6   : "); print_rational(d); printf("\n");
 	printf("e 12     : "); print_rational(e); printf("\n");
 

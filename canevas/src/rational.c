@@ -100,6 +100,7 @@ struct Rational rsub(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
+	// (a1/a2)*(b1/b2) = (a1*b1)/(a2*b2)
   	set_numerator(&a, a.numerator * b.numerator);
     set_denominator(&a, a.denominator * b.denominator);
     simplify(&a);
@@ -108,6 +109,7 @@ struct Rational rmul(struct Rational a, struct Rational b) {
 
 // Pensez à simplifier le résultat.
 struct Rational rdiv(struct Rational a, struct Rational b) {
+	// (a1/a2)/(b1/b2) = (a1*b2)/(a2*b1)
 	set_numerator(&a, a.numerator * b.denominator);
 	set_denominator(&a, a.denominator * b.numerator);
 	simplify(&a);
