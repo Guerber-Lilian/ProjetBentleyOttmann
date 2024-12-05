@@ -38,10 +38,10 @@
     <list default="true" id="7eb03a88-7c1d-4f11-9c4a-88b5eed45092" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/obj/geometry.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/geometry.o" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/obj/list.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/list.o" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/obj/test.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/test.o" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/runtest.exe" beforeDir="false" afterPath="$PROJECT_DIR$/runtest.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/geometry.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/geometry.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/list.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/list.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/test.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../gitignore" beforeDir="false" />
     </list>
@@ -119,6 +119,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;dynamic.analysis.tools.valgrind&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -296,6 +297,15 @@
       <workItem from="1732286550890" duration="367000" />
       <workItem from="1732318765906" duration="8139000" />
       <workItem from="1732327101380" duration="14000" />
+      <workItem from="1732743381153" duration="9476000" />
+      <workItem from="1732753847107" duration="85000" />
+      <workItem from="1732827235481" duration="4900000" />
+      <workItem from="1732832188621" duration="24000" />
+      <workItem from="1733009448030" duration="6114000" />
+      <workItem from="1733087127283" duration="5909000" />
+      <workItem from="1733093094235" duration="7000" />
+      <workItem from="1733259663743" duration="7000" />
+      <workItem from="1733259753872" duration="667000" />
     </task>
     <servers />
   </component>

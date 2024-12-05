@@ -1,4 +1,4 @@
-#include "list.h"
+ #include "list.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -138,7 +138,7 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 
 	while(view != NULL) {
 		if (viewData != NULL)
-			viewData(view);
+			viewData(view->data);
 		view = view->successor;
 	}
 }
@@ -183,13 +183,18 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 	assert(L);
 	assert(node);
 	// Creation d'une nouvelle tete valide
-	struct list_node_t *after = new_list_node(data);
-	after->successor = node->successor;
-	after->predecessor = node;
+	if(node->successor==NULL)
+		list_insert_last(L,data);
+	else {
+		struct list_node_t *after = new_list_node(data);
+		after->successor = node->successor;
+		after->predecessor = node;
 
-	node->successor = after;
+		node->successor = after;
+		after->successor->predecessor = after;
 
-	increase_list_size(L);
+		increase_list_size(L);
+	}
 }
 
 void * list_remove_first(struct list_t * L) {
@@ -200,10 +205,15 @@ void * list_remove_first(struct list_t * L) {
 	void *data=L->head->data;
 
 	// Mise a jour de la liste
-	struct list_node_t *temp = L->head;
-	L->head=L->head->successor;
-	temp->successor=NULL;
-	free(temp);
+	if(L->size==1)
+		L->head=NULL;
+	else {
+		struct list_node_t *temp = L->head;
+		L->head=L->head->successor;
+		L->head->predecessor=NULL;
+		temp->successor=NULL;
+		free(temp);
+	}
 	decrease_list_size(L);
 
 	return data;
@@ -217,10 +227,15 @@ void * list_remove_last(struct list_t * L) {
 	void *data= L->tail->data;
 
 	// Mise a jour de la liste
-	struct list_node_t *temp = L->tail;
-	L->tail=L->tail->predecessor;
-	temp->predecessor=NULL;
-	free(temp);
+	if(L->size==1)
+		L->tail=NULL;
+	else {
+		struct list_node_t *temp = L->tail;
+		L->tail=L->tail->predecessor;
+		L->tail->successor=NULL;
+		temp->predecessor=NULL;
+		free(temp);
+	}
 	decrease_list_size(L);
 
 	return data;
