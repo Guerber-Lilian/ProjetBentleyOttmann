@@ -366,11 +366,8 @@ void test_get_list_size() {
 	list_insert_last(L,i3);
 	if(get_list_size(L)!=3)
 		ShowMessage("Exception found in test_get_list_size",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_get_list_size complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_get_list_head() {
 	int * i1 = malloc(sizeof(int));
@@ -391,11 +388,8 @@ void test_get_list_head() {
 	list_insert_first(L,i3);
 	if(get_list_node_data(get_list_head(L))!=i3)
 		ShowMessage("Exception found in test_get_list_head",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_get_list_head complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_get_list_tail() {
 	int * i1 = malloc(sizeof(int));
@@ -416,11 +410,8 @@ void test_get_list_tail() {
 	list_insert_last(L,i3);
 	if(get_list_node_data(get_list_tail(L))!=i3)
 		ShowMessage("Exception found in test_get_list_tail",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_get_list_tail complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_increase_list_size() {
 	struct list_t *L=new_list();
@@ -430,11 +421,8 @@ void test_increase_list_size() {
 	increase_list_size(L);
 	if(L->size!=2)
 		ShowMessage("Exception found in test_increase_list_size",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_increase_list_size complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_decrease_list_size() {
 	int * i1 = malloc(sizeof(int));
@@ -450,11 +438,8 @@ void test_decrease_list_size() {
 	decrease_list_size(L);
 	if(L->size!=0)
 		ShowMessage("Exception found in test_decrease_list_size",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_decrease_list_size complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_set_list_size() {
 	struct list_t *L=new_list();
@@ -464,11 +449,8 @@ void test_set_list_size() {
 	set_list_size(L,0);
 	if(L->size!=0)
 		ShowMessage("Exception found in test_set_list_size",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_set_list_size complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_set_list_head() {
 	struct list_t *L=new_list();
@@ -486,11 +468,8 @@ void test_set_list_head() {
 	set_list_head(L,n2);
 	if(L->head!=n2)
 		ShowMessage("Exception found in test_set_list_head",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_set_list_head complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 void test_set_list_tail() {
 	struct list_t *L=new_list();
@@ -508,11 +487,8 @@ void test_set_list_tail() {
 	set_list_tail(L,n2);
 	if(L->tail!=n2)
 		ShowMessage("Exception found in test_set_list_head",1);
-<<<<<<< HEAD
 	printf("\n");
 	printf("test_set_list_tail complete");
-=======
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 }
 /*void test_list_insert_first(struct list_t * L, void * data) {
 	unsigned size=L->size;
@@ -886,14 +862,9 @@ void test_list() {
 	test_set_list_node_data( node2,data3);
 	//test dans la fonction set_data bien fonctionnelle
 	//test_set_list_node_data(node2,NULL);
-<<<<<<< HEAD
 	printf("raclette");
 }*/
 /*void test_getter() {
-=======
-}
-void test_getter() {
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 	void *data1=(void*) 5;
 	void *data3=(void*) new_list_node(data1);
 	struct list_node_t *node1=new_list_node(data1);
@@ -903,14 +874,10 @@ void test_getter() {
 	get_predecessor(node2);
 	get_successor(node1);
 	get_successor(node2);
-<<<<<<< HEAD
 	printf("eau");
 }*/
+
 /*void test_new_node() {
-=======
-}
-void test_new_node() {
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 	void *data1=(void*) 5;
 	void *data3=(void*) new_list_node(data1);
 	test_new_list_node(data1);
@@ -940,11 +907,9 @@ void test_new_node() {
 	//erreur mais je sais pas si on peut le faire dans une liste vide
 	//test_list_insert_after(listafter,data1,NULL);
 	free(listafter);
-<<<<<<< HEAD
 	printf("fromage");
 }*/
-=======
-}
+
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////// GEOMETRY /////////////////////////////////
@@ -1133,7 +1098,7 @@ void tests_geometry() {
 
 
 
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -1142,24 +1107,7 @@ int main() {
 	//tests_Relationnel
 	tests_Relationnel();
 	//test_list;
-<<<<<<< HEAD
 	test_list();
-=======
-	test_setter();
-	test_getter();
-	test_new_list();
-	test_insert();
-	test_new_node();
-	test_get_list_size();
-	test_get_list_head();
-	test_get_list_tail();
-	test_decrease_list_size();
-	test_increase_list_size();
-	test_set_list_size();
-	test_set_list_head();
-	test_set_list_tail();
-
 	tests_geometry();
->>>>>>> 3ec14924e21bd29eb2e3fb46592aa4f878ac69ee
 	return 0;
 }
