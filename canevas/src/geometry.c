@@ -209,12 +209,10 @@ struct Point *get_intersection_point(const struct Segment *s1, const struct Segm
         ShowMessage("Deux evenements ne peut pas etre sur le meme point", 1);
 
     // Calcul equation du segment s1 de forme y = a*x + b
-
     struct Rational a = rdiv( rsub(s1->endpoint1->y, s1->endpoint2->y), rsub(s1->endpoint1->x, s1->endpoint2->x)); // a = y1-y2/x1-x2
     struct Rational b = rsub(s1->endpoint1->y, rmul(a, s1->endpoint1->x)); // y = ax + b ==> b = y - ax
 
     // Calcul equation du segment s2 de forme y = c*x + d
-
     struct Rational c = rdiv(rsub(s2->endpoint1->y, s2->endpoint2->y),rsub(s2->endpoint1->x, s2->endpoint2->x)); // c = y1-y2/x1-x2
     struct Rational d = rsub(s2->endpoint1->y, rmul(c, s2->endpoint1->x)); // y = cx + d ==> d = y - cx
 

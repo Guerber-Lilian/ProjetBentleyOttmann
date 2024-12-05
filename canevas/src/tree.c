@@ -231,11 +231,11 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
  */
 static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	// TODO
+	//TODO
 }
 
 // NB : Utiliser la fonction récursive remove_tree_node.
 void * tree_remove(struct tree_t * T, void * key, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
-	return remove_tree_node(&T->root, key, precedes);
+	//TODO
 }
