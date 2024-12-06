@@ -36,11 +36,9 @@ void set_y(struct Point *p, struct Rational new_y) {
 
 void print_point(const void *p) {
     assert(p);
-    printf("(");
     print_rational(get_x(p));
     printf(",");
     print_rational(get_y(p));
-    printf(")");
 }
 
 struct Segment *new_segment(struct Point *endpoint1, struct Point *endpoint2) {
@@ -80,11 +78,9 @@ void set_endpoint2(struct Segment *s, struct Point *new_endpoint) {
 
 void print_segment(const void *s) {
     assert(s);
-    printf("(");
     print_point(get_endpoint1(s));
-    printf(",");
+    printf(" ");
     print_point(get_endpoint2(s));
-    printf(")");
 }
 
 int point_precedes(const void *p1, const void *p2) {
@@ -209,16 +205,16 @@ struct Point *get_intersection_point(const struct Segment *s1, const struct Segm
         ShowMessage("Deux evenements ne peut pas etre sur le meme point", 1);
 
     // Calcul equation du segment s1 de forme y = a*x + b
-    struct Rational a = rdiv( rsub(s1->endpoint1->y, s1->endpoint2->y), rsub(s1->endpoint1->x, s1->endpoint2->x)); // a = y1-y2/x1-x2
-    struct Rational b = rsub(s1->endpoint1->y, rmul(a, s1->endpoint1->x)); // y = ax + b ==> b = y - ax
+    const struct Rational a = rdiv( rsub(s1->endpoint1->y, s1->endpoint2->y), rsub(s1->endpoint1->x, s1->endpoint2->x)); // a = y1-y2/x1-x2
+    const struct Rational b = rsub(s1->endpoint1->y, rmul(a, s1->endpoint1->x)); // y = ax + b ==> b = y - ax
 
     // Calcul equation du segment s2 de forme y = c*x + d
-    struct Rational c = rdiv(rsub(s2->endpoint1->y, s2->endpoint2->y),rsub(s2->endpoint1->x, s2->endpoint2->x)); // c = y1-y2/x1-x2
-    struct Rational d = rsub(s2->endpoint1->y, rmul(c, s2->endpoint1->x)); // y = cx + d ==> d = y - cx
+    const struct Rational c = rdiv(rsub(s2->endpoint1->y, s2->endpoint2->y),rsub(s2->endpoint1->x, s2->endpoint2->x)); // c = y1-y2/x1-x2
+    const struct Rational d = rsub(s2->endpoint1->y, rmul(c, s2->endpoint1->x)); // y = cx + d ==> d = y - cx
 
     // Calcul point intersection
-    struct Rational intersection_x = rdiv(rsub(d, b), rsub(a, c)); // ax + b = cx + d ==> x = d-b/a-c
-    struct Rational intersection_y = radd(rmul(a, intersection_x), b); // y = ax + b (subtitut x)
+    const struct Rational intersection_x = rdiv(rsub(d, b), rsub(a, c)); // ax + b = cx + d ==> x = d-b/a-c
+    const struct Rational intersection_y = radd(rmul(a, intersection_x), b); // y = ax + b (subtitut x)
 
     struct Point *intersection_point = new_point(intersection_x, intersection_y);
 

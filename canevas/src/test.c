@@ -29,7 +29,7 @@ static void tests_Relationnel_GetSet() {
 }
 
 static void tests_Relationnel_Conditionnel() {
-	struct Rational a = {1,2}, b = {4,3};
+	const struct Rational a = {1,2}, b = {4,3};
 
 	// 1/2 < 4/3 , 1/2 != 4/3
 	if (gt(a, b) || !lt(a, b) || eq(a, b))
@@ -50,35 +50,40 @@ static void tests_Relationnel_Conditionnel() {
 }
 
 static void tests_Relationnel_Simplifier() {
-	struct Rational c = {96, 52}, cSimplify = {24, 13};
+	struct Rational c = {96, 52};
+	const struct Rational cSimplify = {24, 13};
 	simplify(&c);
 	if (neq(c, cSimplify))
 		ShowMessage("Exception found in Simplifier with positive numbers", 1);
 
-	struct Rational d = {-57, -39}, dSimplify = {19, 13};
+	struct Rational d = {-57, -39};
+	const struct Rational dSimplify = {19, 13};
 	simplify(&d);
 	if (neq(d, dSimplify))
 		ShowMessage("Exception found in Simplifier with negative numbers", 1);
 
-	struct Rational e = {100, -200}, eSimplify = {-1, 2};
+	struct Rational e = {100, -200};
+	const struct Rational eSimplify = {-1, 2};
 	simplify(&e);
 	if (neq(e, eSimplify))
 		ShowMessage("Exception found in Simplifier with denominator negative numbers", 1);
 
-	struct Rational f = {0, 6}, fSimplify = {0, 1};
+	struct Rational f = {0, 6};
+	const struct Rational fSimplify = {0, 1};
 	simplify(&f);
 	if (neq(f, fSimplify))
 		ShowMessage("Exception found in Simplifier with numerator 0", 1);
 
-	struct Rational g = {7, 11}, gSimplify = {7, 11};
+	struct Rational g = {7, 11};
+	const struct Rational gSimplify = {7, 11};
 	simplify(&g);
 	if (neq(g, gSimplify))
 		ShowMessage("Exception found in Simplifier with simplified numbers", 1);
 }
 
 static void tests_Relationnel_Operation() {
-	struct Rational a = {1,2}, b = {4,3};
-	struct Rational aAddB = {11, 6}, aSubB = {-5, 6}, aMulB = {2, 3}, aDivB = {3, 8};
+	const struct Rational a = {1,2}, b = {4,3};
+	const struct Rational aAddB = {11, 6}, aSubB = {-5, 6}, aMulB = {2, 3}, aDivB = {3, 8};
 
 	// 1/2 + 4/3 = 11/6
 	if (neq(radd(a,b), aAddB))
@@ -96,7 +101,7 @@ static void tests_Relationnel_Operation() {
 	if (neq(rdiv(a, b), aDivB))
 		ShowMessage("Exception found in Division", 1);
 
-	struct Rational c = {0, 1}, d = {1, 2}, cSubD = {-1, 2};
+	const struct Rational c = {0, 1}, d = {1, 2}, cSubD = {-1, 2};
 
 	// 0/1 + 1/2 = 1/2
 	if (neq(radd(c,d), d))
@@ -116,13 +121,13 @@ static void tests_Relationnel_Operation() {
 }
 
 static void tests_Relationnel_MaxMin() {
-	struct Rational a = {1,2}, b = {3,4};
+	const struct Rational a = {1,2}, b = {3,4};
 	if (neq(rmax(a,b), b))
 		ShowMessage("Exception found in Max", 1);
 	if (neq(rmin(a,b), a))
 		ShowMessage("Exception found in Min", 1);
 
-	struct Rational c = {-1,2};
+	const struct Rational c = {-1,2};
 	if (neq(rmax(a,c), a))
 		ShowMessage("Exception found in Max, does not work with negative", 1);
 	if (neq(rmin(a,c), c))
@@ -942,7 +947,6 @@ static void tests_geometry_Point_creation_get_set() {
 	if (neq(get_x(Point1), x) || neq(get_y(Point1), y))
 		ShowMessage("Setters does not change values correctly, Error in tests_geometry_get_set", 1);
 
-
 	free(Point1);
 }
 
@@ -950,17 +954,17 @@ void tests_geometry_Point_precedes() {
 	struct Rational x; set_numerator(&x, 1); set_denominator(&x,2);
 	struct Rational y; set_numerator(&y, 3); set_denominator(&y, 4);
 	// Point 1 = 1/2,3/4
-	struct Point *Point1 = new_point(x, y);
+	const struct Point *Point1 = new_point(x, y);
 
 	set_numerator(&x, 5); set_denominator(&x, 6);
 	set_numerator(&y, 7); set_denominator(&y, 8);
 	// Point 2 = 5/6, 7/8;
-	struct Point *Point2 = new_point(x, y);
+	const struct Point *Point2 = new_point(x, y);
 
 	set_numerator(&x, 4); set_denominator(&x, 8);
 	set_numerator(&y, 6); set_denominator(&y, 8);
 	// Point 3 = 4/8,6/8 = 1/2,3/4 = Point 1
-	struct Point *Point3 = new_point(x, y);
+	const struct Point *Point3 = new_point(x, y);
 
 	if (point_precedes(Point1, Point2) != 1)
 		ShowMessage("Point Precede donne un resultat erroné, Error in tests_geometry_precedes", 1);
@@ -1015,8 +1019,8 @@ void tests_geometry_printf() {
 	set_numerator(&y, 7); set_denominator(&y, 8);
 	struct Point *Point2 = new_point(x, y);
 
-	struct Segment *segment1 = new_segment(Point1, Point2);
-	struct Segment *segment2 = new_segment(Point2, Point1);
+	const struct Segment *segment1 = new_segment(Point1, Point2);
+	const struct Segment *segment2 = new_segment(Point2, Point1);
 
 	printf("Tests print Point :\n");
 	printf("Point1 (1/2,3/4) : "); print_point(Point1); printf("\n");
@@ -1096,9 +1100,6 @@ void tests_geometry() {
 	tests_geometry_intersection();
 }
 
-
-
-
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -1108,6 +1109,7 @@ int main() {
 	tests_Relationnel();
 	//test_list;
 	test_list();
+	//tests_geometry
 	tests_geometry();
 	return 0;
 }
