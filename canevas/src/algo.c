@@ -43,7 +43,7 @@ struct list_t * load_segments(const char * input_filename) {
 }
 
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
-	// TODO
+	//TODO
 }
 
 struct list_t * all_pairs(const struct list_t * segments) {
