@@ -43,8 +43,6 @@ struct list_node_t *get_predecessor(const struct list_node_t *node) {
 
 void set_list_node_data(struct list_node_t *node, void *new_data) {
     assert(node);
-    if (new_data == NULL)
-        ShowMessage("New Data cannot be NULL", 1);
     node->data = new_data;
 }
 
@@ -134,12 +132,17 @@ void view_list(const struct list_t *L, void (*viewData)(const void *)) {
     assert(L);
 
     struct list_node_t *view = L->head;
-
+    printf("[");
     while (view != NULL) {
         if (viewData != NULL)
             viewData(view->data);
+
+        if(view->successor != NULL)
+            printf(",");
+
         view = view->successor;
     }
+    printf("]");
 }
 
 void list_insert_first(struct list_t *L, void *data) {
