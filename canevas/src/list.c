@@ -132,12 +132,17 @@ void view_list(const struct list_t *L, void (*viewData)(const void *)) {
     assert(L);
 
     struct list_node_t *view = L->head;
-
+    printf("[");
     while (view != NULL) {
         if (viewData != NULL)
             viewData(view->data);
+
+        if(view->successor != NULL)
+            printf(",");
+
         view = view->successor;
     }
+    printf("]");
 }
 
 void list_insert_first(struct list_t *L, void *data) {

@@ -11,6 +11,21 @@
 #include "../include/list.h"
 
 /////////////////////////////////////////////////////////////////////////////
+////////////////////////////////// UTILS ////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+
+static int tests_succés = 0;
+static int tests_general = 0;
+
+static void CheckTest(char* Message, int condition) {
+	if (condition)
+		ShowMessage(Message, 0);
+	else
+		tests_succés++;
+	tests_general++;
+}
+
+/////////////////////////////////////////////////////////////////////////////
 ///////////////////////////// TEST RATIONEL /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
@@ -20,65 +35,53 @@ static void tests_Relationnel_GetSet() {
 	set_numerator(&b, 4); set_denominator(&b, 3);
 	set_numerator(&c, -6); set_denominator(&c, 1);
 
-	if (get_numerator(a) != 1 || get_denominator(a) != 2)
-		ShowMessage("Exception found in set/get with a<b", 1);
-	if (get_numerator(b) != 4 || get_denominator(b) != 3)
-		ShowMessage("Exception found in set/get with a>b ", 1);
-	if (get_numerator(c) != -6 || get_denominator(c) != 1)
-		ShowMessage("Exception found in set/get with negative number", 1);
+	CheckTest("Exception found in set/get with a<b", get_numerator(a) != 1 || get_denominator(a) != 2);
+	CheckTest("Exception found in set/get with a>b ", get_numerator(b) != 4 || get_denominator(b) != 3);
+	CheckTest("Exception found in set/get with negative number",get_numerator(c) != -6 || get_denominator(c) != 1);
 }
 
 static void tests_Relationnel_Conditionnel() {
 	const struct Rational a = {1,2}, b = {4,3};
 
 	// 1/2 < 4/3 , 1/2 != 4/3
-	if (gt(a, b) || !lt(a, b) || eq(a, b))
-		ShowMessage("Exception found in Conditional basic", 1);
+	CheckTest("Exception found in Conditional basic", gt(a, b) || !lt(a, b) || eq(a, b));
 	// 1/2 <= 4/3
-	if (gte(a, b) || !lte(a, b) || !neq(a,b))
-		ShowMessage("Exception found in Conditional composite", 1);
-
+	CheckTest("Exception found in Conditional composite", gte(a, b) || !lte(a, b) || !neq(a,b));
 	// 1/2 == 1/2
-	if (!gte(a, a) || !lte(a, a) || neq(a, a) || gt(a, a) || lt(a, a))
-		ShowMessage("Exception found in Conditional equal", 1);
+	CheckTest("Exception found in Conditional equal", !gte(a, a) || !lte(a, a) || neq(a, a) || gt(a, a) || lt(a, a));
 
-	struct Rational c = {-1, 2};
+	struct Rational c = {-2, 3};
 
-	if (gt(c, a) || !lt(c, a) || eq(c, a))
-		ShowMessage("Exception found in negative Conditional", 1);
-
+	// -1/2 < 1/2, -1/2 != 1/2
+	CheckTest("Exception found in negative Conditional", gt(c, a) || !lt(c, a) || eq(c, a));
 }
 
 static void tests_Relationnel_Simplifier() {
 	struct Rational c = {96, 52};
 	const struct Rational cSimplify = {24, 13};
 	simplify(&c);
-	if (neq(c, cSimplify))
-		ShowMessage("Exception found in Simplifier with positive numbers", 1);
+	CheckTest("Exception found in Simplifier with positive numbers", neq(c, cSimplify));
 
 	struct Rational d = {-57, -39};
 	const struct Rational dSimplify = {19, 13};
 	simplify(&d);
-	if (neq(d, dSimplify))
-		ShowMessage("Exception found in Simplifier with negative numbers", 1);
+	CheckTest("Exception found in Simplifier with negative numbers", neq(d, dSimplify));
 
 	struct Rational e = {100, -200};
 	const struct Rational eSimplify = {-1, 2};
 	simplify(&e);
-	if (neq(e, eSimplify))
-		ShowMessage("Exception found in Simplifier with denominator negative numbers", 1);
+	CheckTest("Exception found in Simplifier with denominator negative numbers", neq(e, eSimplify));
 
 	struct Rational f = {0, 6};
 	const struct Rational fSimplify = {0, 1};
 	simplify(&f);
-	if (neq(f, fSimplify))
-		ShowMessage("Exception found in Simplifier with numerator 0", 1);
+	CheckTest("Exception found in Simplifier with numerator 0", neq(f, fSimplify));
 
 	struct Rational g = {7, 11};
 	const struct Rational gSimplify = {7, 11};
 	simplify(&g);
-	if (neq(g, gSimplify))
-		ShowMessage("Exception found in Simplifier with simplified numbers", 1);
+	CheckTest("Exception found in Simplifier with simplified numbers", neq(g, gSimplify));
+
 }
 
 static void tests_Relationnel_Operation() {
@@ -86,52 +89,34 @@ static void tests_Relationnel_Operation() {
 	const struct Rational aAddB = {11, 6}, aSubB = {-5, 6}, aMulB = {2, 3}, aDivB = {3, 8};
 
 	// 1/2 + 4/3 = 11/6
-	if (neq(radd(a,b), aAddB))
-		ShowMessage("Exception found in Addition", 1);
-
+	CheckTest("Exception found in Addition", neq(radd(a,b), aAddB));
 	// 1/2 - 4/3 = -5/6
-	if (neq(rsub(a,b), aSubB))
-		ShowMessage("Exception found in Subtraction", 1);
-
+	CheckTest("Exception found in Subtraction", neq(rsub(a,b), aSubB));
 	// 1/2 * 4/3 = 2/3
-	if (neq(rmul(a,b), aMulB))
-		ShowMessage("Exception found in Multiplication", 1);
-
+	CheckTest("Exception found in Multiplication", neq(rmul(a,b), aMulB));
 	// 1/2 DIV 4/3 = 3/8
-	if (neq(rdiv(a, b), aDivB))
-		ShowMessage("Exception found in Division", 1);
+	CheckTest("Exception found in Division", neq(rdiv(a, b), aDivB));
 
 	const struct Rational c = {0, 1}, d = {1, 2}, cSubD = {-1, 2};
 
 	// 0/1 + 1/2 = 1/2
-	if (neq(radd(c,d), d))
-		ShowMessage("Exception found in Addition with 0", 1);
-
+	CheckTest("Exception found in Addition with 0", neq(radd(c,d), d));
 	// 0/1 - 1/2 = -1/2
-	if (neq(rsub(c,d), cSubD))
-		ShowMessage("Exception found in Substraction with 0", 1);
-
+	CheckTest("Exception found in Substraction with 0", neq(rsub(c,d), cSubD));
 	// 0/1 * 1/2 = 0/1
-	if (neq(rmul(c,d), c))
-		ShowMessage("Exception found in Multiplication with 0", 1);
-
+	CheckTest("Exception found in Multiplication with 0", neq(rmul(c,d), c));
 	// 0/1 DIV 1/2 = 0/1
-	if (neq(rdiv(c,d), c))
-		ShowMessage("Exception found in Division with 0", 1);
+	CheckTest("Exception found in Division with 0", neq(rdiv(c,d), c));
 }
 
 static void tests_Relationnel_MaxMin() {
 	const struct Rational a = {1,2}, b = {3,4};
-	if (neq(rmax(a,b), b))
-		ShowMessage("Exception found in Max", 1);
-	if (neq(rmin(a,b), a))
-		ShowMessage("Exception found in Min", 1);
+	CheckTest("Exception found in Max", neq(rmax(a,b), b));
+	CheckTest("Exception found in Min", neq(rmin(a,b), a));
 
 	const struct Rational c = {-1,2};
-	if (neq(rmax(a,c), a))
-		ShowMessage("Exception found in Max, does not work with negative", 1);
-	if (neq(rmin(a,c), c))
-		ShowMessage("Exception found in Max, does not work with negative", 1);
+	CheckTest("Exception found in Max, does not work with negative", neq(rmax(a,c), a));
+	CheckTest("Exception found in Max, does not work with negative", neq(rmin(a,c), c));
 }
 
 static void tests_Reationnel_Print() {
@@ -142,9 +127,9 @@ static void tests_Reationnel_Print() {
 	struct Rational e; set_numerator(&e, 12); set_denominator(&e, 1);
 
 	printf("Tests print Relationnel :\n");
-	printf("a 1/2    : "); print_rational(a); printf("    | ");
+	printf("a 1/2    : "); print_rational(a); printf("\n");
 	printf("b 0      : "); print_rational(b); printf("\n");
-	printf("c 271/61 : "); print_rational(c); printf(" | ");
+	printf("c 271/61 : "); print_rational(c); printf("\n");
 	printf("d -5/6   : "); print_rational(d); printf("\n");
 	printf("e 12     : "); print_rational(e); printf("\n");
 
@@ -152,12 +137,18 @@ static void tests_Reationnel_Print() {
 }
 
 static int tests_Relationnel() {
+	printf("==============================\n");
+	printf("      Tests Relationelle\n");
+	printf("==============================\n");
 	tests_Relationnel_GetSet();
 	tests_Relationnel_Conditionnel();
 	tests_Relationnel_Simplifier();
 	tests_Relationnel_Operation();
 	tests_Relationnel_MaxMin();
+	printf("Tests Relationelles : %d/%d\n\n", tests_succés, tests_general);
 	tests_Reationnel_Print();
+	printf("==============================\n");
+
 
 	return 0;
 }
@@ -215,6 +206,7 @@ void test_list_insert_last() {
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
 }
+
 static struct list_node_t * new_list_node(void * data) {
 	struct list_node_t *node=(struct list_node_t *) malloc(sizeof(struct list_node_t));
 	if(node==NULL){
@@ -237,22 +229,15 @@ static void test_new_list_node() {
 	tab[0] = i1; tab[1] = i2;
 	struct list_node_t *node1=new_list_node(i1);
 	struct list_node_t *node2=new_list_node(tab);
-	if(node1->data!=i1)
-		ShowMessage("Exception found in test_new_list_node",1);
-	if(node1->predecessor!=NULL)
-		ShowMessage("Exception found in test_new_list_node",1);
-	if(node1->successor!=NULL)
-		ShowMessage("Exception found in test_new_list_node",1);
-	if(node2->data!=tab)
-		ShowMessage("Exception found in test_new_list_node",1);
-	if(node2->predecessor!=NULL)
-		ShowMessage("Exception found in test_new_list_node",1);
-	if(node2->successor!=NULL)
-		ShowMessage("Exception found in test_new_list_node",1);
+	CheckTest("Exception found in test_new_list_node", node1->data!=i1);
+	CheckTest("Exception found in test_new_list_node", node1->predecessor!=NULL);
+	CheckTest("Exception found in test_new_list_node", node1->successor!=NULL);
+	CheckTest("Exception found in test_new_list_node", node2->data!=tab);
+	CheckTest("Exception found in test_new_list_node", node2->predecessor!=NULL);
+	CheckTest("Exception found in test_new_list_node", node2->successor!=NULL);
+
 	free(node1);
 	free(node2);
-	printf("\n");
-	printf("test_new_list_node complete");
 }
 
 void test_set_successor(){
@@ -263,13 +248,11 @@ void test_set_successor(){
 	struct list_node_t *node1=new_list_node(i1);
 	struct list_node_t *node2=new_list_node(i2);
 	set_successor(node1,node2);
-	if(node1->successor!=node2)
-		ShowMessage("Exception found in test_set_successor",1);
+	CheckTest("Exception found in test_set_successor", node1->successor!=node2);
+
 	set_successor(node1,NULL);
-	if(node1->successor!=NULL)
-		ShowMessage("Exception found in test_set_successor",1);
-	printf("\n");
-	printf("test_set_successor complete");
+	CheckTest("Exception found in test_set_successor", node1->successor!=NULL);
+
 }
 
 void test_set_list_node_data() {
@@ -281,13 +264,11 @@ void test_set_list_node_data() {
 	tab[0] = i1; tab[1] = i2;
 	struct list_node_t *node1=new_list_node(i1);
 	set_list_node_data(node1,i2);
-	if(node1->data!=i2)
-		ShowMessage("Exception found in test_set_list_node_data",1);
+	CheckTest("Exception found in test_set_list_node_data", node1->data!=i2);
+
 	set_list_node_data(node1,tab);
-	if(node1->data!=tab)
-		ShowMessage("Exception found in test_set_list_node_data",1);
-	printf("\n");
-	printf("test_set_node_data complete");
+	CheckTest("Exception found in test_set_list_node_data", node1->data!=tab);
+
 }
 
 void test_set_predecessor () {
@@ -298,13 +279,11 @@ void test_set_predecessor () {
 	struct list_node_t *node1=new_list_node(i1);
 	struct list_node_t *node2=new_list_node(i2);
 	set_predecessor(node1,node2);
-	if(node1->predecessor!=node2)
-		ShowMessage("Exception found in test_set_predecessor",1);
+	CheckTest("Exception found in test_set_predecessor", node1->predecessor!=node2);
+
 	set_predecessor(node1,NULL);
-	if(node2->predecessor!=NULL)
-		ShowMessage("Exception found in test_set_predecessor",1);
-	printf("\n");
-	printf("test_set_successor complete");
+	CheckTest("Exception found in test_set_predecessor",node2->predecessor!=NULL);
+
 }
 void test_get_predecessor() {
 	int * i1 = malloc(sizeof(int));
@@ -314,12 +293,9 @@ void test_get_predecessor() {
 	struct list_node_t *node1=new_list_node(i1);
 	struct list_node_t *node2=new_list_node(i2);
 	set_predecessor(node1,node2);
-	if(get_predecessor(node1)!=node2)
-		ShowMessage("Exception found in test_get_predecessor",1);
-	if(get_predecessor(node2)!=NULL)
-		ShowMessage("Exception found in test_get_predecessor",1);
-	printf("\n");
-	printf("test_get_predecessor complete");
+	CheckTest("Exception found in test_get_predecessor",get_predecessor(node1)!=node2);
+	CheckTest("Exception found in test_get_predecessor",get_predecessor(node2)!=NULL);
+
 }
 void test_get_successor() {
 	int * i1 = malloc(sizeof(int));
@@ -329,12 +305,9 @@ void test_get_successor() {
 	struct list_node_t *node1=new_list_node(i1);
 	struct list_node_t *node2=new_list_node(i2);
 	set_successor(node1,node2);
-	if(get_successor(node1)!=node2)
-		ShowMessage("Exception found in test_get_predecessor",1);
-	if(get_successor(node2)!=NULL)
-		ShowMessage("Exception found in test_get_predecessor",1);
-	printf("\n");
-	printf("test_get_successor complete");
+	CheckTest("Exception found in test_get_predecessor", get_successor(node1)!=node2);
+	CheckTest("Exception found in test_get_predecessor", get_successor(node2)!=NULL);
+
 }
 void test_new_list() {
 	struct list_t *new = new_list();
@@ -342,15 +315,11 @@ void test_new_list() {
 		ShowMessage("Exception found in test_new_list",1);
 		return;
 	}
-	if(new->head!=NULL)
-		ShowMessage("Exception found in test_new_list",1);
-	if(new->tail!=NULL)
-		ShowMessage("Exception found in test_new_list",1);
-	if(new->size!=0)
-		ShowMessage("Exception found in test_new_list",1);
+	CheckTest("Exception found in test_new_list", new->head!=NULL);
+	CheckTest("Exception found in test_new_list", new->tail!=NULL);
+	CheckTest("Exception found in test_new_list", new->size!=0);
+
 	free(new);
-	printf("\n");
-	printf("test_new_list complete");
 }
 void test_get_list_size() {
 	int * i1 = malloc(sizeof(int));
@@ -360,19 +329,17 @@ void test_get_list_size() {
 	*i2 = 2;
 	*i3 = 3;
 	struct list_t * L = new_list();
-	if(get_list_size(L)!=0)
-		ShowMessage("Exception found in test_get_list_size",1);
+	CheckTest("Exception found in test_get_list_size", get_list_size(L)!=0);
+
 	list_insert_last(L,i1);
-	if(get_list_size(L)!=1)
-		ShowMessage("Exception found in test_get_list_size",1);
+	CheckTest("Exception found in test_get_list_size", get_list_size(L)!=1);
+
 	list_insert_last(L,i2);
-	if(get_list_size(L)!=2)
-		ShowMessage("Exception found in test_get_list_size",1);
+	CheckTest("Exception found in test_get_list_size", get_list_size(L)!=2);
+
 	list_insert_last(L,i3);
-	if(get_list_size(L)!=3)
-		ShowMessage("Exception found in test_get_list_size",1);
-	printf("\n");
-	printf("test_get_list_size complete");
+	CheckTest("Exception found in test_get_list_size", get_list_size(L)!=3);
+
 }
 void test_get_list_head() {
 	int * i1 = malloc(sizeof(int));
@@ -382,19 +349,17 @@ void test_get_list_head() {
 	*i2 = 2;
 	*i3 = 3;
 	struct list_t *L=new_list();
-	if(get_list_head(L)!=NULL)
-		ShowMessage("Exception found in test_get_list_head",1);
+	CheckTest("Exception found in test_get_list_head", get_list_head(L)!=NULL);
+
 	list_insert_first(L,i1);
-	if(get_list_node_data(get_list_head(L))!=i1)
-		ShowMessage("Exception found in test_get_list_head",1);
+	CheckTest("Exception found in test_get_list_head", get_list_node_data(get_list_head(L))!=i1);
+
 	list_insert_first(L,i2);
-	if(get_list_node_data(get_list_head(L))!=i2)
-		ShowMessage("Exception found in test_get_list_head",1);
+	CheckTest("Exception found in test_get_list_head", get_list_node_data(get_list_head(L))!=i2);
+
 	list_insert_first(L,i3);
-	if(get_list_node_data(get_list_head(L))!=i3)
-		ShowMessage("Exception found in test_get_list_head",1);
-	printf("\n");
-	printf("test_get_list_head complete");
+	CheckTest("Exception found in test_get_list_head", get_list_node_data(get_list_head(L))!=i3);
+
 }
 void test_get_list_tail() {
 	int * i1 = malloc(sizeof(int));
@@ -415,19 +380,16 @@ void test_get_list_tail() {
 	list_insert_last(L,i3);
 	if(get_list_node_data(get_list_tail(L))!=i3)
 		ShowMessage("Exception found in test_get_list_tail",1);
-	printf("\n");
-	printf("test_get_list_tail complete");
+
 }
 void test_increase_list_size() {
 	struct list_t *L=new_list();
 	increase_list_size(L);
-	if(L->size!=1)
-		ShowMessage("Exception found in test_increase_list_size",1);
+	CheckTest("Exception found in test_increase_list_size", L->size!=1);
+
 	increase_list_size(L);
-	if(L->size!=2)
-		ShowMessage("Exception found in test_increase_list_size",1);
-	printf("\n");
-	printf("test_increase_list_size complete");
+	CheckTest("Exception found in test_increase_list_size", L->size!=2);
+
 }
 void test_decrease_list_size() {
 	int * i1 = malloc(sizeof(int));
@@ -438,24 +400,20 @@ void test_decrease_list_size() {
 	list_insert_last(L,i1);
 	list_insert_last(L,i2);
 	decrease_list_size(L);
-	if(L->size!=1)
-		ShowMessage("Exception found in test_decrease_list_size",1);
+	CheckTest("Exception found in test_decrease_list_size", L->size!=1);
+
 	decrease_list_size(L);
-	if(L->size!=0)
-		ShowMessage("Exception found in test_decrease_list_size",1);
-	printf("\n");
-	printf("test_decrease_list_size complete");
+	CheckTest("Exception found in test_decrease_list_size", L->size!=0);
+
 }
 void test_set_list_size() {
 	struct list_t *L=new_list();
 	set_list_size(L,5);
-	if(L->size!=5)
-		ShowMessage("Exception found in test_set_list_size",1);
+	CheckTest("Exception found in test_set_list_size", L->size!=5);
+
 	set_list_size(L,0);
-	if(L->size!=0)
-		ShowMessage("Exception found in test_set_list_size",1);
-	printf("\n");
-	printf("test_set_list_size complete");
+	CheckTest("Exception found in test_set_list_size", L->size!=0);
+
 }
 void test_set_list_head() {
 	struct list_t *L=new_list();
@@ -467,14 +425,12 @@ void test_set_list_head() {
 	struct list_node_t *n1=new_list_node(i1);
 	struct list_node_t *n2=new_list_node(i1);
 	set_list_head(L,n1);
-	if(L->head!=n1)
-		ShowMessage("Exception found in test_set_list_head",1);
+	CheckTest("Exception found in test_set_list_head", L->head!=n1);
+
 	list_insert_last(L1,i1);
 	set_list_head(L,n2);
-	if(L->head!=n2)
-		ShowMessage("Exception found in test_set_list_head",1);
-	printf("\n");
-	printf("test_set_list_head complete");
+	CheckTest("Exception found in test_set_list_head", L->head!=n2);
+
 }
 void test_set_list_tail() {
 	struct list_t *L=new_list();
@@ -486,14 +442,12 @@ void test_set_list_tail() {
 	struct list_node_t *n1=new_list_node(i1);
 	struct list_node_t *n2=new_list_node(i1);
 	set_list_tail(L,n1);
-	if(L->tail!=n1)
-		ShowMessage("Exception found in test_set_list_tail",1);
+	CheckTest("Exception found in test_set_list_tail", L->tail!=n1);
+
 	list_insert_last(L1,i1);
 	set_list_tail(L,n2);
-	if(L->tail!=n2)
-		ShowMessage("Exception found in test_set_list_head",1);
-	printf("\n");
-	printf("test_set_list_tail complete");
+	CheckTest("Exception found in test_set_list_head", L->tail!=n2);
+
 }
 /*void test_list_insert_first(struct list_t * L, void * data) {
 	unsigned size=L->size;
@@ -523,24 +477,22 @@ void test_list_insert_first() {
 	struct list_t * L = new_list();
 	int * tab[3];
 	tab[0] = i1; tab[1] = NULL; tab[2] = NULL;
-	if (compare_lists(L, (void*) tab, 0) == 0)
-		ShowMessage("Exception found in test_insert_first1",1);
+	CheckTest("Exception found in test_insert_first1", compare_lists(L, (void*) tab, 0) == 0);
+
 	list_insert_first(L,i1);
-	if (compare_lists(L, (void*) tab, 1) == 0)
-		ShowMessage("Exception found in test_remove_first2",1);
+	CheckTest("Exception found in test_remove_first2", compare_lists(L, (void*) tab, 1) == 0);
+
 	list_insert_first(L,i2);
 	tab[0] = i2;
 	tab[1]=i1;
-	if (compare_lists(L, (void*) tab, 2) == 0)
-		ShowMessage("Exception found in test_remove_first3",1);
+	CheckTest("Exception found in test_remove_first3", compare_lists(L, (void*) tab, 2) == 0);
+
 	list_insert_first(L,i3);
 	tab[0] = i3;
 	tab[1] = i2;
 	tab[2] = i1;
-	if (compare_lists(L, (void*) tab, 3) == 0)
-		ShowMessage("Exception found in test_remove_first5",1);
-	printf("\n");
-	printf("test_list_insert_first complete");
+	CheckTest("Exception found in test_remove_first5", compare_lists(L, (void*) tab, 3) == 0);
+
 }
 /*void test_list_insert_lastt(struct list_t * L, void * data) {
 	unsigned size=L->size;
@@ -560,34 +512,32 @@ void test_list_insert_first() {
 		ShowMessage("Exception found in test_insert_last5",1);
 }*/
 void test_list_insert_after(){
-		int * i1 = malloc(sizeof(int));
-		int * i2 = malloc(sizeof(int));
-		int * i3 = malloc(sizeof(int));
-		int * i4 = malloc(sizeof(int));
-		*i1 = 1;
-		*i2 = 2;
-		*i3 = 3;
-		*i4 = 4;
-		struct list_t * L = new_list();
-		int * tab[4];
-		tab[0] = i1; tab[1] = i2; tab[2] = i3; tab[3] = i4;
+	int * i1 = malloc(sizeof(int));
+	int * i2 = malloc(sizeof(int));
+	int * i3 = malloc(sizeof(int));
+	int * i4 = malloc(sizeof(int));
+	*i1 = 1;
+	*i2 = 2;
+	*i3 = 3;
+	*i4 = 4;
+	struct list_t * L = new_list();
+	int * tab[4];
+	tab[0] = i1; tab[1] = i2; tab[2] = i3; tab[3] = i4;
 
-		list_insert_last(L, i1);
-		list_insert_after(L,i2,L->head);
-		if (compare_lists(L, (void*) tab, 2) == 0)
-			ShowMessage("Exception found in test_insert_after1",1);
-		list_insert_after(L, i3,L->tail);
-		if (compare_lists(L, (void*) tab, 3) == 0)
-			ShowMessage("Exception found in test_insert_after2",1);
-		list_insert_after(L, i4,L->head->successor);
-		int *temp=tab[2];
-		tab[2]=tab[3];
-		tab[3]=temp;
-		if (compare_lists(L, (void*) tab, 4) == 0)
-			ShowMessage("Exception found in test_insert_after3",1);
-	printf("\n");
-	printf("test_list_insert_after complete");
-	}
+	list_insert_last(L, i1);
+	list_insert_after(L,i2,L->head);
+	CheckTest("Exception found in test_insert_after1",compare_lists(L, (void*) tab, 2) == 0);
+
+	list_insert_after(L, i3,L->tail);
+	CheckTest("Exception found in test_insert_after2",compare_lists(L, (void*) tab, 3) == 0);
+
+	list_insert_after(L, i4,L->head->successor);
+	int *temp=tab[2];
+	tab[2]=tab[3];
+	tab[3]=temp;
+	CheckTest("Exception found in test_insert_after3", compare_lists(L, (void*) tab, 4) == 0);
+
+}
 
 void test_list_remove_last() {
 	int * i1 = malloc(sizeof(int));
@@ -603,25 +553,19 @@ void test_list_remove_last() {
 	list_insert_last(L, i1);
 	list_insert_last(L, i2);
 	list_insert_last(L, i3);
-	if (compare_lists(L, (void*) tab, 3) == 0)
-		ShowMessage("Exception found in test_remove_last",1);
+	CheckTest("Exception found in test_remove_last", compare_lists(L, (void*) tab, 3) == 0);
+
 	int *data1=(int*)list_remove_last(L);
-	if(data1!=i3)
-		ShowMessage("Exception found in test_remove_last",1);
-	if (compare_lists(L, (void*) tab, 2) == 0)
-		ShowMessage("Exception found in test_remove_last",1);
+	CheckTest("Exception found in test_remove_last", data1!=i3);
+	CheckTest("Exception found in test_remove_last", compare_lists(L, (void*) tab, 2) == 0);
+
 	int *data2=(int*)list_remove_last(L);
-	if(data2!=i2)
-		ShowMessage("Exception found in test_remove_last",1);
-	if (compare_lists(L, (void*) tab, 1) == 0)
-		ShowMessage("Exception found in test_remove_last",1);
+	CheckTest("Exception found in test_remove_last", data2!=i2);
+	CheckTest("Exception found in test_remove_last", compare_lists(L, (void*) tab, 1) == 0);
+
 	int *data3=(int*)list_remove_last(L);
-	if(data3!=i1)
-		ShowMessage("Exception found in test_remove_last",1);
-	if (compare_lists(L, (void*) tab, 0) == 0)
-		ShowMessage("Exception found in test_remove_last",1);
-	printf("\n");
-	printf("test_list_remove_last complete");
+	CheckTest("Exception found in test_remove_last", data3!=i1);
+	CheckTest("Exception found in test_remove_last", compare_lists(L, (void*) tab, 0) == 0);
 }
 void test_list_remove_first() {
 	int * i1 = malloc(sizeof(int));
@@ -637,28 +581,24 @@ void test_list_remove_first() {
 	list_insert_last(L, i1);
 	list_insert_last(L, i2);
 	list_insert_last(L, i3);
-	if (compare_lists(L, (void*) tab, 3) == 0)
-		ShowMessage("Exception found in test_remove_first1",1);
+	CheckTest("Exception found in test_remove_first1", compare_lists(L, (void*) tab, 3) == 0);
+
 	int *data1=(int*)list_remove_first(L);
-	if(data1!=i1)
-		ShowMessage("Exception found in test_remove_first2",1);
+	CheckTest("Exception found in test_remove_first2", data1!=i1);
+
 	tab[0] = tab[1];
 	tab[1]=tab[2];
-	if (compare_lists(L, (void*) tab, 2) == 0)
-		ShowMessage("Exception found in test_remove_first3",1);
+	CheckTest("Exception found in test_remove_first3", compare_lists(L, (void*) tab, 2) == 0);
+
 	int *data2=(int*)list_remove_first(L);
-	if(data2!=i2)
-		ShowMessage("Exception found in test_remove_first4",1);
+	CheckTest("Exception found in test_remove_first4", data2!=i2);
+
 	tab[0] = tab[1];
-	if (compare_lists(L, (void*) tab, 1) == 0)
-		ShowMessage("Exception found in test_remove_first5",1);
+	CheckTest("Exception found in test_remove_first5", compare_lists(L, (void*) tab, 1) == 0);
+
 	int *data3=(int*)list_remove_first(L);
-	if(data3!=i3)
-		ShowMessage("Exception found in test_remove_first6",1);
-	if (compare_lists(L, (void*) tab, 0) == 0)
-		ShowMessage("Exception found in test_remove_first7",1);
-	printf("\n");
-	printf("test_list_remove_first complete");
+	CheckTest("Exception found in test_remove_first6", data3!=i3);
+	CheckTest("Exception found in test_remove_first7", compare_lists(L, (void*) tab, 0) == 0);
 
 }
 void test_remove() {
@@ -680,40 +620,37 @@ void test_remove() {
 	list_insert_last(L, i3);
 	list_insert_last(L,i4);
 	list_insert_last(L,i5);
-	if (compare_lists(L, (void*) tab, 5) == 0)
-		ShowMessage("Exception found in test_remove",1);
+
+	CheckTest("Exception found in test_remove", compare_lists(L, (void*) tab, 5) == 0);
+
 	int *data1=(int*)list_remove_node(L,L->head->successor->successor);
-	if(data1!=i3)
-		ShowMessage("Exception found in test_remove_first2",1);
+	CheckTest("Exception found in test_remove_first2", data1!=i3);
+
 	tab[2]=tab[3];
 	tab[3]=tab[4];
-	if (compare_lists(L, (void*) tab, 4) == 0)
-		ShowMessage("Exception found in test_remove_first3",1);
+	CheckTest("Exception found in test_remove_first3", compare_lists(L, (void*) tab, 4) == 0);
+
 	int *data2=(int*)list_remove_node(L,L->tail->predecessor->predecessor);
-	if(data2!=i2)
-		ShowMessage("Exception found in test_remove_first4",1);
+	CheckTest("Exception found in test_remove_first4", data2!=i2);
+
 	tab[1] = tab[2];
 	tab[2] = tab [3];
-	if (compare_lists(L, (void*) tab, 3) == 0)
-		ShowMessage("Exception found in test_remove_first5",1);
+	CheckTest("Exception found in test_remove_first5", compare_lists(L, (void*) tab, 3) == 0);
+
 	int *data3=(int*)list_remove_node(L,L->tail);
-	if(data3!=i5)
-		ShowMessage("Exception found in test_remove_first6",1);
-	if (compare_lists(L, (void*) tab, 2) == 0)
-		ShowMessage("Exception found in test_remove_first7",1);
+	CheckTest("Exception found in test_remove_first6", data3!=i5);
+	CheckTest("Exception found in test_remove_first7", compare_lists(L, (void*) tab, 2) == 0);
+
 	int *data4=(int*)list_remove_node(L,L->head);
-	if(data4!=i1)
-		ShowMessage("Exception found in test_remove_first8",1);
+	CheckTest("Exception found in test_remove_first8", data4!=i1);
+
 	tab[0]=tab[1];
-	if (compare_lists(L, (void*) tab, 1) == 0)
-		ShowMessage("Exception found in test_remove_first9",1);
+	CheckTest("Exception found in test_remove_first9", compare_lists(L, (void*) tab, 1) == 0);
+
 	int *data5=(int*)list_remove_node(L,L->head);
-	if(data5!=i4)
-		ShowMessage("Exception found in test_remove_first10",1);
-	if (compare_lists(L, (void*) tab, 0) == 0)
-		ShowMessage("Exception found in test_remove_first11",1);
-	printf("\n");
-	printf("test_remove complete");
+	CheckTest("Exception found in test_remove_first10", data5!=i4);
+	CheckTest("Exception found in test_remove_first11", compare_lists(L, (void*) tab, 0) == 0);
+
 }
 void test_list_find_node() {
 	int * i1 = malloc(sizeof(int));
@@ -731,18 +668,11 @@ void test_list_find_node() {
 	list_insert_last(L, i2);
 	list_insert_last(L, i3);
 	list_insert_last(L,i4);
-	if(list_find_node(L,i1)!=L->head)
-		ShowMessage("Exception found in test_find_node",1);
-	if(list_find_node(L,i3)!=L->head->successor->successor)
-		ShowMessage("Exception found in test_find_node",1);
-	if(list_find_node(L,i4)!=L->tail)
-		ShowMessage("Exception found in test_find_node",1);
-	if(list_find_node(L,i2)!=L->tail->predecessor->predecessor)
-		ShowMessage("Exception found in test_find_node",1);
-	if(list_find_node(L,i5)!=NULL)
-		ShowMessage("Exception found in test_find_node",1);
-	printf("\n");
-	printf("test_list_find_node complete");
+	CheckTest("Exception found in test_find_node", list_find_node(L,i1)!=L->head);
+	CheckTest("Exception found in test_find_node", list_find_node(L,i3)!=L->head->successor->successor);
+	CheckTest("Exception found in test_find_node", list_find_node(L,i4)!=L->tail);
+	CheckTest("Exception found in test_find_node", list_find_node(L,i2)!=L->tail->predecessor->predecessor);
+	CheckTest("Exception found in test_find_node", list_find_node(L,i5)!=NULL);
 }
 void test_swap_node_data() {
 	int * i1 = malloc(sizeof(int));
@@ -756,13 +686,9 @@ void test_swap_node_data() {
 	struct list_node_t *node3 = new_list_node(i1);
 	struct list_node_t *node4 = new_list_node(node3);
 	list_swap_nodes_data(node1,node2);
-	if(node1->data!=i2||node2->data!=i1)
-		ShowMessage("Exception found in test_swap_node_data",1);
+	CheckTest("Exception found in test_swap_node_data", node1->data!=i2||node2->data!=i1);
 	list_swap_nodes_data(node1,node4);
-	if(node1->data!=node3||node4->data!=i2)
-		ShowMessage("Exception found in test_swap_node_data",1);
-	printf("\n");
-	printf("test_swap_node_data complete");
+	CheckTest("Exception found in test_swap_node_data", node1->data!=node3||node4->data!=i2);
 }
 
 void test_view_list() {
@@ -774,17 +700,24 @@ void test_view_list() {
 	*i3 = 3;
 
 	struct list_t * L = new_list();
-	printf("\n");
+	printf("Liste Vide : ");
 	view_list(L,viewInt);
 	printf("\n");
+
+	printf("Liste 1 element [1] : ");
 	list_insert_last(L, i1);
 	view_list(L,viewInt);
 	printf("\n");
+
+	printf("Liste 2 elements [1,2] : ");
 	list_insert_last(L, i2);
 	view_list(L,viewInt);
 	printf("\n");
+
+	printf("Liste 3 elements [1,2,3] : ");
 	list_insert_last(L, i3);
 	view_list(L,viewInt);
+	printf("\n");
 
 	//fonctionnel avec rationnele mais message d'ereur dans l'invite de commande car le parametre de
 	//print_rational ne correspond pas a celui attendu par la fonction view_list
@@ -803,8 +736,7 @@ void test_view_list() {
 	list_insert_last(L2, i6);
 	view_list(L2,print_rational);
 	*/
-	printf("\n");
-	printf("test_view_list complete");
+
 }
 void test_delete_list() {
 	int * i1 = malloc(sizeof(int));
@@ -820,15 +752,15 @@ void test_delete_list() {
 	list_insert_last(L, i3);
 
 	delete_list(L,freeInt);
-	if(L->head!=NULL)
-		ShowMessage("Exception found in test_delete_list1",1);
-	if(L->tail!=NULL)
-		ShowMessage("Exception found in test_delete_list2",1);
-	printf("\n");
-	printf("test_delete_list complete");
+	CheckTest("Exception found in test_delete_list1", L->head!=NULL);
+	CheckTest("Exception found in test_delete_list2", L->tail!=NULL);
 }
 void test_list() {
-	test_view_list();
+	tests_general = 0;
+	tests_succés = 0;
+	printf("==============================\n");
+	printf("        Tests Listes\n");
+	printf("==============================\n");
 	test_new_list();
 	test_get_list_size();
 	test_get_list_head();
@@ -852,6 +784,10 @@ void test_list() {
 	test_get_successor();
 	test_new_list_node();
 	test_list_insert_first();
+	printf("Tests Listes : %d/%d\n\n", tests_succés, tests_general);
+	test_view_list();
+	printf("==============================\n");
+
 }
 /*void test_setter() {
 	void *data1=(void*) 5;
@@ -933,19 +869,14 @@ static void tests_geometry_Point_creation_get_set() {
 
 	struct Point *Point1 = new_point(x, y);
 
-	if (Point1 == NULL)
-		ShowMessage("Creation returns null, Error in tests_geometry_creation", 1);
-
-	if (neq(get_x(Point1),x) || neq(get_y(Point1), y))
-		ShowMessage("Creation initialise wrong values, Error in tests_geometry_creation", 1);
+	CheckTest("Creation returns null, Error in tests_geometry_creation", Point1 == NULL);
+	CheckTest("Creation initialise wrong values, Error in tests_geometry_creation", neq(get_x(Point1),x) || neq(get_y(Point1), y));
 
 	set_numerator(&x, 5); set_denominator(&x, 6);
 	set_numerator(&y, 7); set_denominator(&y, 8);
 
 	set_x(Point1, x); set_y(Point1, y);
-
-	if (neq(get_x(Point1), x) || neq(get_y(Point1), y))
-		ShowMessage("Setters does not change values correctly, Error in tests_geometry_get_set", 1);
+	CheckTest("Setters does not change values correctly, Error in tests_geometry_get_set", neq(get_x(Point1), x) || neq(get_y(Point1), y));
 
 	free(Point1);
 }
@@ -966,14 +897,9 @@ void tests_geometry_Point_precedes() {
 	// Point 3 = 4/8,6/8 = 1/2,3/4 = Point 1
 	const struct Point *Point3 = new_point(x, y);
 
-	if (point_precedes(Point1, Point2) != 1)
-		ShowMessage("Point Precede donne un resultat erroné, Error in tests_geometry_precedes", 1);
-
-	if (point_precedes(Point1, Point1) != 0)
-		ShowMessage("Point Precede donne un resultat erroné quand egaux, Error in tests_geometry_precedes", 1);
-
-	if (point_precedes(Point1, Point3) != 0)
-		ShowMessage("Point Precede donne un resultat erroné quand non-simplifié, Error in tests_geometry_precedes", 1);
+	CheckTest("Point Precede donne un resultat erroné, Error in tests_geometry_precedes", point_precedes(Point1, Point2) != 1);
+	CheckTest("Point Precede donne un resultat erroné quand egaux, Error in tests_geometry_precedes", point_precedes(Point1, Point1) != 0);
+	CheckTest("Point Precede donne un resultat erroné quand non-simplifié, Error in tests_geometry_precedes", point_precedes(Point1, Point3) != 0);
 }
 
 // Tests Segments
@@ -995,17 +921,12 @@ void tests_geometry_Segment_creation_get_set() {
 	struct Segment *segment2 = new_segment(Point2, Point1);
 
 	// TESTS SETTERS DE BASE
-	if (!compare_Point(get_endpoint1(segment1), Point1) || !compare_Point(get_endpoint2(segment1), Point2))
-		ShowMessage("creation Segment invalide, Error in tests_geometry_Segment_creation", 1);
-
-	if (compare_Segments(segment1, segment2))
-		ShowMessage("creation Segment invalide, Error in tests_geometry_Segment_creation", 1);
+	CheckTest("creation Segment invalide, Error in tests_geometry_Segment_creation", !compare_Point(get_endpoint1(segment1), Point1) || !compare_Point(get_endpoint2(segment1), Point2));
+	CheckTest("creation Segment invalide, Error in tests_geometry_Segment_creation", compare_Segments(segment1, segment2));
 
 	// TESTS SETTERS CHANGEMENT DE VALEURS
 	set_endpoint1(segment1, Point2); set_endpoint2(segment1, Point1);
-
-	if (!compare_Segments(segment1, segment2))
-		ShowMessage("Setter Segment invalide, Error in test_geometry_Segment_Setter", 1);
+	CheckTest("Setter Segment invalide, Error in test_geometry_Segment_Setter", !compare_Segments(segment1, segment2));
 
 	free_segment(segment1);
 	free_segment(segment2);
@@ -1023,81 +944,97 @@ void tests_geometry_printf() {
 	const struct Segment *segment2 = new_segment(Point2, Point1);
 
 	printf("Tests print Point :\n");
-	printf("Point1 (1/2,3/4) : "); print_point(Point1); printf("\n");
-	printf("Point2 (5/6,7/8) : "); print_point(Point2); printf("\n");
+	printf("Point1 1/2,3/4 : "); print_point(Point1); printf("\n");
+	printf("Point2 5/6,7/8 : "); print_point(Point2); printf("\n");
 
 	printf("\n");
 
 	printf("Tests print Segment :\n");
-	printf("Segment 1 :"); print_segment(segment1); printf("\n");
-	printf("Segment 2 :"); print_segment(segment2); printf("\n");
+	printf("Segment 1 1/2,3/4 5/6,7/8 : "); print_segment(segment1); printf("\n");
+	printf("Segment 2 5/6,7/8 1/2,3/4 : "); print_segment(segment2); printf("\n");
 
 	printf("\n");
 
 }
 
 void tests_geometry_intersection() {
-	struct Rational x; set_numerator(&x, 0); set_denominator(&x,1);
-	struct Rational y; set_numerator(&y, 0); set_denominator(&y, 1);
-	// Point 1 = 0,0
-	struct Point *Point1 = new_point(x, y);
+	// CAS DE BASE :
+	// Point 1 = 0,0; Point 2 = 4,4 ==> Segment 1
+	struct Rational x1 = {0,1}, y1 = {0,1}, x2 = {4,1}, y2 = {4,1};
+	struct Point *Point1 = new_point(x1, y1), *Point2 = new_point(x2, y2);
 
-	set_numerator(&x, 4); set_denominator(&x, 1);
-	set_numerator(&y, 4); set_denominator(&y, 1);
-	// Point 2 = 4,4
-	struct Point *Point2 = new_point(x, y);
+	// Point 1 = 0,4, Point 2 = 4,0 ==> Segment2
+	struct Point *Point3 = new_point(x1, y2),*Point4 = new_point(y2, x1);
 
-	set_numerator(&x, 0); set_denominator(&x,1);
-	set_numerator(&y, 4); set_denominator(&y, 1);
-	// Point 1 = 0,4
-	struct Point *Point3 = new_point(x, y);
-
-	// Point 2 = 4,0
-	struct Point *Point4 = new_point(y, x);
-
-	struct Segment *segment1 = new_segment(Point1, Point2);
-	struct Segment *segment2 = new_segment(Point3, Point4);
+	struct Segment *segment1 = new_segment(Point1, Point2), *segment2 = new_segment(Point3, Point4);
 
 	// Point d'intersection voulue : 2,2
 	struct Point *intersection = get_intersection_point(segment1, segment2);
 
-	set_numerator(&x, 2); set_denominator(&x, 1);
-	struct Point *intersectionVoulue = new_point(x, x);
+	struct Rational xInter = {2,1};
+	struct Point *intersectionVoulue = new_point(xInter, xInter);
 
-	if (!compare_Point(intersectionVoulue, intersection))
-		ShowMessage("point intersection invalide. Error dans tests_geometry_intersection", 1);
+	CheckTest("point intersection invalide Cas général. Error dans tests_geometry_intersection", !compare_Point(intersectionVoulue, intersection));
 
-	set_numerator(&x, -2); set_denominator(&x, 1); set_numerator(&y, -6); set_denominator(&y, 2);
-	set_x(Point1, x); set_y(Point1, y);
+	// CAS NON SIMPLIFIE NEGATIF
+	// Point 1 = (-2,-3) ; Point 2 = (2,1) ==> Segment1
+	struct Rational nx1 = {-2, 1}, ny1 = {-6, 2}, nx2 = {2,1}, ny2 = {1,1};
+	struct Point *nPoint1 = new_point(nx1, ny1), *nPoint2 = new_point(nx2, ny2);
 
-	set_numerator(&x, 2); set_denominator(&x, 1); set_numerator(&y, 1); set_denominator(&y, 1);
-	set_x(Point2, x); set_y(Point2, y);
+	// Point 1 = (-2,-10) ; Point 2 = (0,2) ==> Segment2
+	struct Rational nx3 = {-2,1}, ny3 = {-60,6}, nx4 = {0,1}, ny4 = {12,6};
+	struct Point *nPoint3 = new_point(nx3, ny3), *nPoint4 = new_point(nx4, ny4);
 
-	set_numerator(&x, -2); set_denominator(&x, 1); set_numerator(&y, -60); set_denominator(&y, 6);
-	set_x(Point3, x); set_y(Point3, y);
+	struct Segment *nsegment1 = new_segment(nPoint1, nPoint2), *nsegment2 = new_segment(nPoint3, nPoint4);
+	intersection = get_intersection_point(nsegment1, nsegment2);
 
-	set_numerator(&x, 0); set_denominator(&x, 1); set_numerator(&y, 12); set_denominator(&y, 6);
-	set_x(Point4, x); set_y(Point4, y);
+	// Point intersection voulue : 0.6,1.6
+	struct Rational nxInter = {-6, 10}, nyInter = {-16,10};
+	struct Point *nintersectionVoulue = new_point(nxInter, nyInter);
 
-	set_endpoint1(segment1, Point1); set_endpoint2(segment1, Point2);
-	set_endpoint1(segment2, Point3); set_endpoint2(segment2, Point4);
+	CheckTest("Intersection invalide pour point non simplifié", !compare_Point(intersection, nintersectionVoulue));
 
-	intersection = get_intersection_point(segment1, segment2);
+}
 
-	set_numerator(&x, -6); set_denominator(&x, 10);
-	set_numerator(&y, -16); set_denominator(&y, 10);
-	set_x(intersectionVoulue, x); set_y(intersectionVoulue, y);
+void test_segment_precedes() {
+	// CAS DE BASE
+	const struct Rational x1 = {0, 1}, y1 = {0,1}, x2 = {2,1}, y2 = {4,1};
+	struct Point *Point1 = new_point(x1, y1), *Point2 = new_point(x2, y2);
 
-	if (!compare_Point(intersection, intersectionVoulue))
-		ShowMessage("Intersection invalide pour point non simplifié", 1);
+	const struct Rational x3 = {1,1}, y3 = {0,1}, x4 = {4,1}, y4 = {2,1};
+	struct Point *Point3 = new_point(x3,y3), *Point4 = new_point(x4,y4);
+
+	const struct Segment *segment1 = new_segment(Point1, Point2), *segment2 = new_segment(Point3, Point4);
+
+	const struct Rational x0 = {3,2};
+	CheckTest("Erreur dans cas general Segment Precedes", !segment_precedes(segment1, segment2, x0));
+
+	// Point 1 = 0,0; Point 2 = 4,4 ==> Segment 1 // Point 1 = 0,4, Point 2 = 4,0 ==> Segment2
+	const struct Rational ix1 = {0,1}, iy1 = {0,1}, ix2 = {4,1}, iy2 = {4,1};
+	struct Point *iPoint1 = new_point(ix1, iy1), *iPoint2 = new_point(ix2, iy2);
+	struct Point *iPoint3 = new_point(ix1, iy2),*iPoint4 = new_point(iy2, ix1);
+
+	const struct Segment *isegment1 = new_segment(iPoint1, iPoint2), *isegment2 = new_segment(iPoint3, iPoint4);
+	const struct Rational ix0 = {2,1};
+
+	CheckTest("Erreur dans cas intersection Segment Precedes", !segment_precedes(isegment1, isegment2, ix0));
 }
 
 void tests_geometry() {
+	tests_general = 0;
+	tests_succés = 0;
+	printf("==============================\n");
+	printf("        Tests Geometry\n");
+	printf("==============================\n");
 	tests_geometry_Point_creation_get_set();
 	tests_geometry_Segment_creation_get_set();
 	tests_geometry_Point_precedes();
-	tests_geometry_printf();
 	tests_geometry_intersection();
+	test_segment_precedes();
+	printf("Tests Geometry : %d/%d\n\n", tests_succés, tests_general);
+	tests_geometry_printf();
+	printf("==============================\n");
+
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -1111,5 +1048,6 @@ int main() {
 	test_list();
 	//tests_geometry
 	tests_geometry();
+
 	return 0;
 }

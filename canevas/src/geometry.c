@@ -88,9 +88,7 @@ int point_precedes(const void *p1, const void *p2) {
     assert(p2);
     int cond1 = lt(get_x(p1), get_x(p2));
     int cond2 = eq(get_x(p1), get_x(p2)) && gt(get_y(p1), get_y(p2));
-    if (cond1 || cond2)
-        return 1;
-    return 0;
+    return cond1 || cond2;
 }
 
 int segment_precedes(const struct Segment *s1, const struct Segment *s2, struct Rational x0) {
@@ -209,11 +207,16 @@ int do_intersect(const struct Segment *s1, const struct Segment *s2) {
 struct Point *get_intersection_point(const struct Segment *s1, const struct Segment *s2) {
     assert(s1);
     assert(s2);
-    if (do_intersect(s1, s2) == 0)
+
+    if (eq(get_y(get_endpoint1(s1)), get_y(get_endpoint2(s1))) || eq(get_y(get_endpoint1(s2)), get_y(get_endpoint2(s2))))
+       ShowMessage("Segment ne peut pas etre verticale", 1);
+
+    int intersectSituation = do_intersect(s1, s2);
+
+    if (intersectSituation == 2)
+        ShowMessage("Deux segments ne peut pas etre colinéaire", 1);
+    if (intersectSituation == 0)
         return NULL;
-    if (get_endpoint1(s1) == get_endpoint1(s2) || get_endpoint1(s1) == get_endpoint2(s2) || get_endpoint2(s1) ==
-        get_endpoint2(s2) || get_endpoint2(s1) == get_endpoint1(s2))
-        ShowMessage("Deux evenements ne peut pas etre sur le meme point", 1);
 
     // Calcul equation du segment s1 de forme y = a*x + b
     const struct Rational a = rdiv( rsub(s1->endpoint1->y, s1->endpoint2->y), rsub(s1->endpoint1->x, s1->endpoint2->x)); // a = y1-y2/x1-x2

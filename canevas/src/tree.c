@@ -121,7 +121,7 @@ void set_root(struct tree_t * T, struct tree_node_t * new_root) {
  */
 static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *), void (*freeData)(void *)) {
 
-	if (curr->left == NULL && curr->right == NULL)
+	if (curr == NULL)
 		return;
 
 	delete_tree_node(get_left(curr), freeKey, freeData);
@@ -136,7 +136,9 @@ static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *),
 // NB : Utiliser la procédure récursive delete_tree_node.
 void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(void *)) {
 	assert(T);
-	delete_tree_node(T->root, freeKey, freeData);
+	if (T->root != NULL)
+		delete_tree_node(T->root, freeKey, freeData);
+
 	T->root = NULL;
 	T->size = 0;
 }
@@ -198,7 +200,6 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 // NB : Utiliser la fonction récursive insert_tree_node.
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
-
 	insert_tree_node(&T->root, key, data, precedes);
 	increase_tree_size(T);
 }
@@ -217,10 +218,10 @@ struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key,
 	assert(curr);
 	struct tree_node_t *currTemp = curr;
 
-	while (currTemp != NULL || (currTemp->left != NULL && currTemp->right != NULL)) {
+	while (currTemp != NULL) {
 		if (currTemp->key == key)
 			return currTemp;
-		if(precedes(currTemp->key, key))
+		if(precedes(key,currTemp->key))
 			currTemp = currTemp->left;
 		else
 			currTemp = currTemp->right;
