@@ -1034,6 +1034,7 @@ void tests_geometry() {
 	printf("Tests Geometry : %d/%d\n\n", tests_succés, tests_general);
 	tests_geometry_printf();
 	tests_geometry_intersection();
+	printf("==============================\n");
 }
 void test_file_input() {
 	struct list_t *segment=load_segments("input");
@@ -1063,9 +1064,7 @@ void test_all_pairs() {
 	struct list_t *segment_output=all_pairs(segment_input);
 	save_intersections("intersect",segment_output);
 }
-	printf("==============================\n");
 
-}
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////

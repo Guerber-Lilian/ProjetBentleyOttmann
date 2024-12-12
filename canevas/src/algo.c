@@ -64,6 +64,7 @@ struct list_t * all_pairs(const struct list_t * segments) {
 	struct list_node_t *temp1 = get_list_head(segments);
 	struct list_node_t *temp2 = get_successor(temp1);
 	while (temp1!=NULL) {
+		temp2=get_successor(temp1);
 		while (temp2!=NULL) {
 			struct Point *p=get_intersection_point(get_list_node_data(temp1),get_list_node_data(temp2));
 			if(p!=NULL)

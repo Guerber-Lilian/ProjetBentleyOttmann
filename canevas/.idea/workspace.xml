@@ -37,7 +37,6 @@
   <component name="ChangeListManager">
     <list default="true" id="d345cce5-fe24-4788-826f-2a4ad696f8d0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/obj/test.o" beforeDir="false" afterPath="$PROJECT_DIR$/obj/test.o" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/runtest.exe" beforeDir="false" afterPath="$PROJECT_DIR$/runtest.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/algo.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/algo.c" afterDir="false" />
@@ -220,11 +219,15 @@
       <workItem from="1733531157576" duration="3187000" />
       <workItem from="1733612935366" duration="6393000" />
       <workItem from="1733988571049" duration="369000" />
+      <workItem from="1734030053729" duration="185000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="LAST_COMMIT_MESSAGE" value="" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
