@@ -1033,9 +1033,38 @@ void tests_geometry() {
 	test_segment_precedes();
 	printf("Tests Geometry : %d/%d\n\n", tests_succés, tests_general);
 	tests_geometry_printf();
+	tests_geometry_intersection();
 	printf("==============================\n");
-
 }
+void test_file_input() {
+	struct list_t *segment=load_segments("input");
+	view_list(segment,print_segment);
+}
+void test_file_output() {
+	struct Rational * i4 = malloc(sizeof(struct Rational));
+	struct Rational * i5 = malloc(sizeof(struct Rational));
+	struct Rational * i6 = malloc(sizeof(struct Rational));
+	set_numerator(i4,6);
+	set_denominator(i4,9);
+	set_numerator(i5,60986);
+	set_denominator(i5,9442794892);
+	set_numerator(i6,609865047);
+	set_denominator(i6,9442799294);
+	struct Point *p1 = new_point(*i4,*i5);
+	struct Point *p2 = new_point(*i5,*i6);
+	struct Point *p3 = new_point(*i4,*i6);
+	struct list_t *L2=new_list();
+	list_insert_last(L2, p1);
+	list_insert_last(L2, p2);
+	list_insert_last(L2, p3);
+	save_intersections("test",L2);
+}
+void test_all_pairs() {
+	struct list_t *segment_input=load_segments("input");
+	struct list_t *segment_output=all_pairs(segment_input);
+	save_intersections("intersect",segment_output);
+}
+
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
@@ -1049,5 +1078,8 @@ int main() {
 	//tests_geometry
 	tests_geometry();
 
+	test_file_output();
+	test_file_input();
+	test_all_pairs();
 	return 0;
 }

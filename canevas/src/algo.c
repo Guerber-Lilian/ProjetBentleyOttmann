@@ -16,8 +16,9 @@
 // point sur le membre endpoint2 de la struct Segment.
 struct list_t * load_segments(const char * input_filename) {
 	// Ouvre input car on est sur windows (a voir comment travailler avec linux)
-	FILE* input  = fopen("../data/input", "r");
-
+	char chemin [100];
+	snprintf(chemin,100,"data/%s",input_filename);
+	FILE* input  = fopen(chemin, "r");
 	if (input == NULL)
 		ShowMessage("input n'existe pas. Impossible de travailler avec.", 1);
 
@@ -33,9 +34,12 @@ struct list_t * load_segments(const char * input_filename) {
 
 		struct Point *P1 = new_point(R1,R2);
 		struct Point *P2 = new_point(R3,R4);
-
-		struct Segment *S = new_segment(P1, P2);
-		list_insert_first(segments, S);
+		struct Segment *S;
+		if(point_precedes(P1,P2))
+			S = new_segment(P1, P2);
+		else
+			S = new_segment(P2,P1);
+		list_insert_last(segments, S);
 	}
 
 	fclose(input);
@@ -43,12 +47,33 @@ struct list_t * load_segments(const char * input_filename) {
 }
 
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
-	//TODO
+	FILE *output = fopen(output_filename,"w");
+	struct list_node_t *temp=get_list_head(intersections);
+	while(temp!=NULL) {
+		struct Point *point=get_list_node_data(temp);
+		fprintf(output,"%lld/%lld,%lld/%lld\n",get_numerator(get_x(point)),get_denominator(get_x(point)),
+			get_numerator(get_y(point)),get_denominator(get_y(point)));
+		temp=get_successor(temp);
+	}
+	fclose(output);
 }
 
 struct list_t * all_pairs(const struct list_t * segments) {
 	assert(segments);
-	// TODO
+	struct list_t *res =new_list();
+	struct list_node_t *temp1 = get_list_head(segments);
+	struct list_node_t *temp2 = get_successor(temp1);
+	while (temp1!=NULL) {
+		temp2=get_successor(temp1);
+		while (temp2!=NULL) {
+			struct Point *p=get_intersection_point(get_list_node_data(temp1),get_list_node_data(temp2));
+			if(p!=NULL)
+				list_insert_last(res,p);
+			temp2 = get_successor(temp2);
+		}
+		temp1=get_successor(temp1);
+	}
+	return res;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
