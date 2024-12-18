@@ -1081,5 +1081,9 @@ int main() {
 	test_file_output();
 	test_file_input();
 	test_all_pairs();
+	// ATTENTION!!!
+	// generate_collection devient TRES lent quand on a des segments + de ~50
+	// mais genre vraiment lent, 30 minute lent. overide les parametre par defaut
+	// Si tu veut generer des segment aleatoire
 	return 0;
 }

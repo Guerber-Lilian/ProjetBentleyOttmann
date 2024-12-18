@@ -38,7 +38,16 @@ getNormalDistributionSample () {
 # S'il n'y a pas d'erreur, affectez les paramètres aux variables globales
 # (filename, n, range).
 
-# TODO
+if [ $# != 3 ]
+  then echo "Nombres de paramètres incorrecte (Doit etre 3)"
+  exit
+elif test -f "$1"
+  then echo "Fichier existe déja"
+  exit
+elif [ "$3" -gt 10000 ] || [ "$3" -lt 100 ]
+  then echo "Paramètre 3 doit etre entre 100 et 10000";
+  exit
+fi
 
 
 # GÉNÉRATION DES SEGMENTS
@@ -64,4 +73,28 @@ getNormalDistributionSample () {
 # Attention ! Si le segment créé est parallèle à l'axe des ordonnées, vous
 # devez créer un nouveau segment. Cela est répété autant de fois que besoin.
 
-# TODO
+declare -A segments_tableau
+
+echo "Generating... $1"
+
+while [[ ${#segments_tableau[@]} -lt $2 ]]; do
+  x1=$(getNormalDistributionSample 1 "$3"); y1=$(getNormalDistributionSample 1 "$3")
+  x2=$(getNormalDistributionSample 1 "$3"); y2=$(getNormalDistributionSample 1 "$3")
+
+  if [[ $x1 -eq $x2 ]]; then
+    continue
+  fi
+
+  if [[ $x1 -lt $x2 ]]; then
+    segment="$x1/1,$y1/1 $x2/1,$y2/1"
+  else
+    segment="$x2/1,$y2/1 $x1/1,$y1/1"
+  fi
+
+  segments_tableau[$segment]=$segment
+done
+
+for segment in "${segments_tableau[@]}"; do
+  echo "$segment" >> "$1"
+done
+
