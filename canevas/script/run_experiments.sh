@@ -16,11 +16,18 @@
 # le cas contraire.
 # Assurez vous que le premier paramètre correspond bien à un répertoire.
 
-# TODO
+if [ $# != 2 ]; then
+  echo "Nombre de paramètres incorrecte (doit etre deux)"
+  exit 1
+elif [ ! -d "$1" ]; then
+  echo "$1 n'est pas un répertoire valide"
+  exit 1
+fi
 
 # Affectation des paramètres aux variables.
 
-# TODO
+dir="$1"
+out_filename="$2"
 
 
 # EXÉCUTION DE L'EXPÉRIENCE
@@ -36,4 +43,3 @@
 # Colonnes 4-5 : résultats obtenus par l'exécution du programme "./expe"
 # Les colonnes sont séparées par une espace.
 
-# TODO

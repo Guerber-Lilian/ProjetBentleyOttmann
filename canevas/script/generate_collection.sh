@@ -85,14 +85,64 @@ nb_instances=10
 # si l'utilisateur a choisi d'utiliser des valeurs différentes.
 #
 # Supprimez le # dans les deux lignes suivantes :
-#		usage
-#		exit 0
 # et ensuite enregistrez et exécutez le script avec la commande :
 # 	bash generate_collection.sh
 # afin d'avoir une idée des différents cas à traiter.
 # N'oubliez pas à remettre les # dans les deux lignes !
 
-# TODO
+while getopts "d:n:r:i:h" opt; do
+  case $opt in
+    d)
+      dir="$OPTARG"
+      ;;
+    n)
+      if [[ $OPTARG =~ ^([1-9][0-9]*):([1-9][0-9]*):([1-9][0-9]*) ]]; then
+        nb_segments_min=$(echo "$OPTARG" | cut -f 1 -d :)
+        nb_segments_max=$(echo "$OPTARG" | cut -f 2 -d :)
+        nb_segments_step=$(echo "$OPTARG" | cut -f 3 -d :)
+
+        if [ "$nb_segments_min" -gt "$nb_segments_max" ]; then
+          echo "nb_segments_min doit etre inferieur a nb_segments_max"
+          exit 1
+        fi
+
+      else
+        echo "-n doit etre sous la forme MIN:MAX:PAS"
+        exit 1
+      fi
+      ;;
+    r)
+      if [[ "$OPTARG" =~ ^([1-9][0-9]+):([1-9][0-9]+):([1-9][0-9]+)$ ]]; then
+        r_min=$(echo "$OPTARG" | cut -f 1 -d :)
+        r_max=$(echo "$OPTARG" | cut -f 2 -d :)
+        r_step=$(echo "$OPTARG" | cut -f 3 -d :)
+
+        if [ "$r_min" -gt "$r_max" ]; then
+            echo "r_min doit etre inferieur a r_max"
+            exit 1
+        fi
+      else
+        echo "-r doit etre sous la forme MIN:MAX:PAS (et non 0)"
+        exit 1
+      fi
+      ;;
+    i)
+      if [[ $OPTARG =~ ^[0-9]*$ ]]; then
+        nb_instances=$OPTARG
+      else
+        echo "-i doit etre un nombre entier"
+        exit 1
+      fi
+      ;;
+    h)
+      usage
+      ;;
+    ?)
+      echo "Paramètre invalide"
+      exit 1
+      ;;
+  esac
+done
 
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES
@@ -110,4 +160,18 @@ nb_instances=10
 # au fichier (sans suffixe, des espaces ou d'autres caractères) :
 #		20_200_4
 
-# TODO
+if [ ! -d "$dir" ]; then
+  mkdir "$dir"
+  echo "$dir a été créer"
+fi
+
+for i in $(seq 1 "$nb_instances"); do
+  for j in $(seq "$nb_segments_min" "$nb_segments_step" "$nb_segments_max"); do
+      for k in $(seq "$r_min" "$r_step" "$r_max"); do
+        ./generate_instance.sh "$dir/$j:$k:$i" "$j" "$k"
+      done
+  done
+done
+
+
+
