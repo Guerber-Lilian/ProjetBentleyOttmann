@@ -1064,6 +1064,551 @@ void test_all_pairs() {
 	struct list_t *segment_output=all_pairs(segment_input);
 	save_intersections("intersect",segment_output);
 }
+///////////////////////////////////////////////////////////////////////
+//////////////////////////////// TREE /////////////////////////////////
+///////////////////////////////////////////////////////////////////////
+static struct tree_node_t * new_tree_node(void * key, void * data) {
+	struct tree_node_t *new_node = malloc(sizeof(struct tree_node_t));
+	set_left(new_node, NULL);
+	set_right(new_node, NULL);
+	set_tree_node_data(new_node, data);
+	set_tree_node_key(new_node, key);
+	return new_node;
+}
+
+void test_new_tree_node() {
+	int *key = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	struct Segment *i2= malloc(sizeof(struct Segment));
+	const struct Rational x1 = {0, 1}, y1 = {0,1}, x2 = {2,1}, y2 = {4,1};
+	struct Point *Point1 = new_point(x1, y1), *Point2 = new_point(x2, y2);
+	struct Segment *segment1 = new_segment(Point1, Point2);
+	*key=15;
+	*i1 = 1;
+	i2=segment1;
+	struct tree_node_t *node1 = new_tree_node(key,i1);
+	CheckTest("Exception found in test_new_tree_node",get_tree_node_data(node1)!=i1);
+	CheckTest("Exception found in test_new_tree_node",get_tree_node_key(node1)!=key);
+	CheckTest("Exception found in test_new_tree_node",get_left(node1)!=NULL);
+	CheckTest("Exception found in test_new_tree_node",get_right(node1)!=NULL);
+	struct tree_node_t *node2 = new_tree_node(key,i2);
+	CheckTest("Exception found in test_new_tree_node",get_tree_node_data(node2)!=i2);
+	CheckTest("Exception found in test_new_tree_node",get_tree_node_key(node2)!=key);
+	CheckTest("Exception found in test_new_tree_node",get_left(node2)!=NULL);
+	CheckTest("Exception found in test_new_tree_node",get_right(node2)!=NULL);
+	struct tree_node_t *node3 = new_tree_node(NULL,NULL);
+	CheckTest("Exception found in test_new_tree_node",get_tree_node_data(node3)!=NULL);
+	CheckTest("Exception found in test_new_tree_node",get_tree_node_key(node3)!=NULL);
+	CheckTest("Exception found in test_new_tree_node",get_left(node3)!=NULL);
+	CheckTest("Exception found in test_new_tree_node",get_right(node3)!=NULL);
+}
+
+void test_new_tree() {
+	struct tree_t *t1 = new_tree();
+	CheckTest("Exception found in test_nex_tree",get_root(t1)!=NULL);
+	CheckTest("Exception found in test_nex_tree",get_tree_size(t1)!=0);
+}
+
+void test_insert_tree() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("exception found in test_insert_tree",get_tree_node_key(get_root(t1))!=key1);
+	CheckTest("exception found in test_insert_tree",get_tree_node_data(get_root(t1))!=i1);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	CheckTest("exception found in test_insert_tree",get_tree_node_key(get_left(get_root(t1)))!=key2);
+	CheckTest("exception found in test_insert_tree",get_tree_node_data(get_left(get_root(t1)))!=i2);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	CheckTest("exception found in test_insert_tree",get_tree_node_key(get_right(get_root(t1)))!=key3);
+	CheckTest("exception found in test_insert_tree",get_tree_node_data(get_right(get_root(t1)))!=i3);
+}
+
+int compare_tree(struct tree_node_t *curr1, struct tree_node_t *curr2) {
+	if(curr1==NULL && curr2==NULL)
+		return 1;
+	if(curr1==NULL || curr2==NULL)
+		return 0;
+	int tg = compare_tree(get_left(curr1),get_left(curr2));
+	int td = compare_tree(get_right(curr1),get_right(curr2));
+	if(td==1&&tg==1)
+		return(get_tree_node_key(curr1)==get_tree_node_key(curr2) && get_tree_node_data(curr1)==get_tree_node_data(curr2));
+	return 0;
+}
+void test_compare_tree() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *key4 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*key4=20;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	*i4=4;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	struct tree_t *t2 = new_tree();
+	tree_insert(t2,key1,i1,intSmallerThan);
+	CheckTest("exception found in test_compare_tree",!compare_tree(get_root(t1),get_root(t2)));
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t2,key2,i2,intSmallerThan);
+	CheckTest("exception found in test_compare_tree",!compare_tree(get_root(t1),get_root(t2)));
+	tree_insert(t1,key3,i3,intSmallerThan);
+	tree_insert(t2,key3,i3,intSmallerThan);
+	CheckTest("exception found in test_compare_tree",!compare_tree(get_root(t1),get_root(t2)));
+	tree_insert(t2,key4,i4,intSmallerThan);
+	CheckTest("exception found in test_compare_tree",compare_tree(get_root(t1),get_root(t2)));
+}
+
+void test_get_tree_node_key() {
+	int *key1 = malloc(sizeof(int));
+	*key1 = 10;
+	int *i1 = malloc(sizeof(int));
+	*i1=1;
+	struct tree_node_t *node1 = new_tree_node(key1,i1);
+	CheckTest("exception found in test_get_tree_node_key",get_tree_node_key(node1)!=key1);
+	int *key2 = malloc(sizeof(int));
+	key2 = NULL;
+	int *i2 = malloc(sizeof(int));
+	*i2=2;
+	struct tree_node_t *node2 = new_tree_node(key2,i2);
+	CheckTest("exception found in test_get_tree_node_key",get_tree_node_key(node2)!=key2);
+}
+
+void test_get_tree_node_data() {
+	int *key1 = malloc(sizeof(int));
+	*key1 = 10;
+	int *i1 = malloc(sizeof(int));
+	*i1=1;
+	struct tree_node_t *node1 = new_tree_node(key1,i1);
+	CheckTest("exception found in test_get_tree_node_data",get_tree_node_data(node1)!=i1);
+	int *key2 = malloc(sizeof(int));
+	*key2 = 5;
+	int *i2 = malloc(sizeof(int));
+	i2=NULL;
+	struct tree_node_t *node2 = new_tree_node(key2,i2);
+	CheckTest("exception found in test_get_tree_node_data",get_tree_node_data(node2)!=i2);
+}
+
+void test_get_left() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	CheckTest("Exception found in test_get_left",get_tree_node_key(get_left(get_root(t1)))!=key2);
+	CheckTest("Exception found in test_get_left",get_left(get_left(get_root(t1)))!=NULL);
+}
+
+void test_get_right() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	CheckTest("Exception found in test_get_left",get_tree_node_key(get_right(get_root(t1)))!=key3);
+	CheckTest("Exception found in test_get_left",get_right(get_right(get_root(t1)))!=NULL);
+}
+
+void test_set_tree_node_key() {
+	int *key1 = malloc(sizeof(int));
+	*key1 = 10;
+	int *i1 = malloc(sizeof(int));
+	*i1=1;
+	int *key2 = malloc(sizeof(int));
+	*key2=5;
+	struct tree_node_t *node1 = new_tree_node(key1,i1);
+	set_tree_node_key(node1,key2);
+	CheckTest("Exception found in test_set_tree_node_key",get_tree_node_key(node1)!=key2);
+	set_tree_node_key(node1,NULL);
+	CheckTest("Exception found in test_set_tree_node_key",get_tree_node_key(node1)!=NULL);
+}
+
+void test_set_tree_node_data() {
+	int *key1 = malloc(sizeof(int));
+	*key1 = 10;
+	int *i1 = malloc(sizeof(int));
+	*i1=1;
+	int *i2 = malloc(sizeof(int));
+	*i2=2;
+	struct tree_node_t *node1 = new_tree_node(key1,i1);
+	set_tree_node_data(node1,i2);
+	CheckTest("Exception found in test_set_tree_node_key",get_tree_node_data(node1)!=i2);
+	set_tree_node_data(node1,NULL);
+	CheckTest("Exception found in test_set_tree_node_key",get_tree_node_data(node1)!=NULL);
+}
+
+void test_set_left() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*i1=1;
+	*i2=2;
+	struct tree_node_t *node1 = new_tree_node(key1,i1);
+	struct tree_node_t *node2 = new_tree_node(key2,i2);
+	set_left(node1,node2);
+	CheckTest("Exception found in test_set_left",get_left(node1)!=node2);
+	set_left(node1,NULL);
+	CheckTest("Exception found in test_set_left",get_left(node1)!=NULL);
+}
+
+void test_set_right() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*i1=1;
+	*i2=2;
+	struct tree_node_t *node1 = new_tree_node(key1,i1);
+	struct tree_node_t *node2 = new_tree_node(key2,i2);
+	set_right(node1,node2);
+	CheckTest("Exception found in test_set_right",get_right(node1)!=node2);
+	set_right(node1,NULL);
+	CheckTest("Exception found in test_set_right",get_right(node1)!=NULL);
+}
+
+void test_tree_is_empty() {
+	int *key1 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	*key1 = 10;
+	*i1=1;
+	struct tree_t *t1 = new_tree();
+	CheckTest("Exception found in test_tree_is_empty",tree_is_empty(t1)!=1);
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("Exception found in test_tree_is_empty",tree_is_empty(t1)!=0);
+}
+
+void test_get_tree_size() {
+	int *key1 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	*key1 = 10;
+	*i1=1;
+	struct tree_t *t1 = new_tree();
+	CheckTest("Exception found in test_get_tree_size",get_tree_size(t1)!=0);
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("Exception found in test_get_tree_size",get_tree_size(t1)!=1);
+}
+
+void test_get_tree_root() {
+	int *key1 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	*key1 = 10;
+	*i1=1;
+	struct tree_t *t1 = new_tree();
+	CheckTest("Exception found in test_get_tree_root",(get_root(t1))!=NULL);
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("Exception found in test_get_tree_root",get_tree_node_key(get_root(t1))!=key1);
+}
+
+void test_tree_increase_size() {
+	struct tree_t *t1 = new_tree();
+	CheckTest("Exception found in test_tree_increase_size",get_tree_size(t1)!=0);
+	increase_tree_size(t1);
+	CheckTest("Exception found in test_tree_increase_size",get_tree_size(t1)!=1);
+}
+
+void test_tree_decrease_size() {
+	struct tree_t *t1 = new_tree();
+	increase_tree_size(t1);
+	CheckTest("Exception found in test_tree_decrease_size",get_tree_size(t1)!=1);
+	decrease_tree_size(t1);
+	CheckTest("Exception found in test_tree_decrease_size",get_tree_size(t1)!=0);
+}
+
+void test_set_root() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2=5;
+	*i1=1;
+	*i2=2;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("Exception found in test_set_root",get_tree_node_key(get_root(t1))!=key1);
+	set_root(t1,new_tree_node(key2,i2));
+	CheckTest("Exception found in test_set_root",get_tree_node_key(get_root(t1))!=key2);
+	set_root(t1,NULL);
+	CheckTest("Exception found in test_set_root",get_root(t1)!=NULL);
+}
+
+void test_view_tree() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	view_tree(t1,viewInt,viewInt);
+}
+
+void test_tree_find_min() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *key4 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*key4= 1;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	*i4=4;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_min",get_tree_node_key(tree_find_min(get_root(t1)))!=key1);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_min",get_tree_node_key(tree_find_min(get_root(t1)))!=key2);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_min",get_tree_node_key(tree_find_min(get_root(t1)))!=key2);
+	tree_insert(t1,key4,i4,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_min",get_tree_node_key(tree_find_min(get_root(t1)))!=key4);
+}
+
+void test_tree_find_max() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *key4 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*key4= 20;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	*i4=4;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_max",get_tree_node_key(tree_find_max(get_root(t1)))!=key1);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_max",get_tree_node_key(tree_find_max(get_root(t1)))!=key1);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_max",get_tree_node_key(tree_find_max(get_root(t1)))!=key3);
+	tree_insert(t1,key4,i4,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_max",get_tree_node_key(tree_find_max(get_root(t1)))!=key4);
+}
+
+void test_tree_find_node() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_node",get_tree_node_key(tree_find_node(get_root(t1),key1,intSmallerThan))!=key1);
+	CheckTest("Exception found in test_tree_find_node",get_tree_node_key(tree_find_node(get_root(t1),key2,intSmallerThan))!=key2);
+	CheckTest("Exception found in test_tree_find_node",get_tree_node_key(tree_find_node(get_root(t1),key3,intSmallerThan))!=key3);
+}
+
+void test_tree_find_predecessor() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *key4 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*key4 = 20;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	*i4=4;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	tree_insert(t1,key4,i4,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_predecessor",get_tree_node_key(tree_find_predecessor(get_root(t1),key1,intSmallerThan))!=key2);
+	CheckTest("Exception found in test_tree_find_predecessor",get_tree_node_key(tree_find_predecessor(get_root(t1),key3,intSmallerThan))!=key1);
+	CheckTest("Exception found in test_tree_find_predecessor",get_tree_node_key(tree_find_predecessor(get_root(t1),key4,intSmallerThan))!=key3);
+	CheckTest("Exception found in test_tree_find_predecessor",tree_find_predecessor(get_root(t1),key2,intSmallerThan)!=NULL);
+}
+
+void test_tree_find_successor() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *key4 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*key4=20;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	*i4=4;
+	struct tree_t *t1 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	tree_insert(t1,key4,i4,intSmallerThan);
+	CheckTest("Exception found in test_tree_find_successor",get_tree_node_key(tree_find_successor(get_root(t1),key1,intSmallerThan))!=key3);
+	CheckTest("Exception found in test_tree_find_successor1",get_tree_node_key(tree_find_successor(get_root(t1),key2,intSmallerThan))!=key1);
+	CheckTest("Exception found in test_tree_find_successor2",get_tree_node_key(tree_find_successor(get_root(t1),key3,intSmallerThan))!=key4);
+	CheckTest("Exception found in test_tree_find_successor",tree_find_successor(get_root(t1),key4,intSmallerThan)!=NULL);
+}
+
+void test_tree_remove() {
+	int *key1 = malloc(sizeof(int));
+	int *key2 = malloc(sizeof(int));
+	int *key3 = malloc(sizeof(int));
+	int *key4 = malloc(sizeof(int));
+	int *i1 = malloc(sizeof(int));
+	int *i2 = malloc(sizeof(int));
+	int *i3 = malloc(sizeof(int));
+	int *i4 = malloc(sizeof(int));
+	*key1 = 10;
+	*key2 = 5;
+	*key3 = 15;
+	*key4=20;
+	*i1=1;
+	*i2=2;
+	*i3=3;
+	*i4=4;
+	struct tree_t *t1 = new_tree();
+	struct tree_t *t2 = new_tree();
+	struct tree_t *t3 = new_tree();
+	struct tree_t *t4 = new_tree();
+	tree_insert(t1,key1,i1,intSmallerThan);
+	tree_insert(t1,key2,i2,intSmallerThan);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	tree_insert(t1,key4,i4,intSmallerThan);
+	tree_insert(t2,key1,i1,intSmallerThan);
+	tree_insert(t2,key2,i2,intSmallerThan);
+	tree_insert(t2,key3,i3,intSmallerThan);
+	CheckTest("Exception found in test_tree_remove",tree_remove(t1,key4,intSmallerThan)!=i4);
+	CheckTest("Exception found in test_tree_remove", compare_tree(get_root(t1),get_root(t2))!=1);
+	tree_insert(t1,key4,i4,intSmallerThan);
+	tree_insert(t3,key1,i1,intSmallerThan);
+	tree_insert(t3,key2,i2,intSmallerThan);
+	tree_insert(t3,key4,i4,intSmallerThan);
+	CheckTest("Exception found in test_tree_remove",tree_remove(t1,key3,intSmallerThan)!=i3);
+	CheckTest("Exception found in test_tree_remove", compare_tree(get_root(t1),get_root(t3))!=1);
+	tree_insert(t1,key3,i3,intSmallerThan);
+	tree_insert(t4,key3,i3,intSmallerThan);
+	tree_insert(t4,key2,i2,intSmallerThan);
+	tree_insert(t4,key4,i4,intSmallerThan);
+	CheckTest("Exception found in test_tree_remove1",tree_remove(t1,key1,intSmallerThan)!=i1);
+	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t1),get_root(t4))!=1);
+}
+
+void test_tree() {
+	tests_general = 0;
+	tests_succés = 0;
+	printf("\n==============================\n");
+	printf("        Tests TREE\n");
+	printf("==============================\n");
+	test_new_tree_node();
+	test_new_tree();
+	test_compare_tree();
+	test_insert_tree();
+	test_get_tree_node_key();
+	test_get_tree_node_data();
+	test_get_left();
+	test_get_right();
+	test_set_tree_node_key();
+	test_set_tree_node_data();
+	test_set_left();
+	test_set_right();
+	test_tree_is_empty();
+	test_get_tree_size();
+	test_get_tree_root();
+	test_tree_increase_size();
+	test_decrease_list_size();
+	test_set_root();
+	test_view_tree();
+	test_tree_find_min();
+	test_tree_find_max();
+	test_tree_find_node();
+	test_tree_find_predecessor();
+	test_tree_find_successor();
+	test_tree_remove();
+	printf("Tests Tree : %d/%d\n\n", tests_succés, tests_general);
+}
+
 
 
 ///////////////////////////////////////////////////////////////////////
@@ -1081,5 +1626,7 @@ int main() {
 	test_file_output();
 	test_file_input();
 	test_all_pairs();
+
+	test_tree();
 	return 0;
 }
