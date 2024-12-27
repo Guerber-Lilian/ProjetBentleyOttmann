@@ -1609,7 +1609,44 @@ void test_tree() {
 	printf("Tests Tree : %d/%d\n\n", tests_succés, tests_general);
 }
 
-
+void test_ottoman() {
+	struct list_t *donne = new_list();
+	struct list_t *intersection = new_list();
+	struct Rational r1;
+	set_numerator(&r1,1);
+	set_denominator(&r1,1);
+	struct Rational r2;
+	set_numerator(&r2,1);
+	set_denominator(&r2,1);
+	struct Rational r3;
+	set_numerator(&r3,4);
+	set_denominator(&r3,1);
+	struct Rational r4;
+	set_numerator(&r4,4);
+	set_denominator(&r4,1);
+	struct Rational r5;
+	set_numerator(&r5,1);
+	set_denominator(&r5,1);
+	struct Rational r6;
+	set_numerator(&r6,4);
+	set_denominator(&r6,1);
+	struct Rational r7;
+	set_numerator(&r7,4);
+	set_denominator(&r7,1);
+	struct Rational r8;
+	set_numerator(&r8,1);
+	set_denominator(&r8,1);
+	struct Point *p1 = new_point(r1,r2);
+	struct Point *p2 = new_point(r3,r4);
+	struct Point *p3 = new_point(r5,r6);
+	struct Point *p4 = new_point(r7,r8);
+	struct Segment *s1=new_segment(p1,p2);
+	struct Segment *s2=new_segment(p3,p4);
+	list_insert_first(donne,s1);
+	list_insert_first(donne,s2);
+	intersection = BentleyOttmann(donne);
+	//view_list(intersection,print_point);
+}
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
@@ -1628,6 +1665,7 @@ int main() {
 	test_all_pairs();
 
 	test_tree();
+	test_ottoman();
 	// ATTENTION!!!
 	// generate_collection devient TRES lent quand on a des segments + de ~50
 	// mais genre vraiment lent, 30 minute lent. overide les parametre par defaut

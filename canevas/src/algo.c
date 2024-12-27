@@ -102,12 +102,12 @@ struct Point * get_event_point(const struct Event * event) {
 
 struct Segment * get_event_segment1(const struct Event * event) {
 	assert(event);
-	// TODO
+	return event->s1;
 }
 
 struct Segment * get_event_segment2(const struct Event * event) {
 	assert(event);
-	// TODO
+	return event->s2;
 }
 
 /**
@@ -123,12 +123,12 @@ struct Segment * get_event_segment2(const struct Event * event) {
 static struct tree_t * initialize_events(const struct list_t * segments) {
 	assert(segments);
 	struct tree_t *event_tree = new_tree();
-
-	while(segments != NULL) {
-		struct Segment *temp = get_list_head(segments)->data;
+	struct list_node_t *curr = get_list_head(segments);
+	while(curr!=NULL) {
+		struct Segment *temp = get_list_node_data(curr);
 		tree_insert(event_tree, temp->endpoint1, new_event(1, temp->endpoint1, temp, NULL), point_precedes);
 		tree_insert(event_tree, temp->endpoint2, new_event(2, temp->endpoint2, temp, NULL), point_precedes);
-		list_remove_first(segments);
+		curr = get_successor(curr);
 	}
 
 	return event_tree;
@@ -152,15 +152,15 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(event);
 	assert(events);
 	assert(intersections);
-
 	struct Point *point_intersection = get_intersection_point(s1, s2);
 	if (point_intersection == NULL)
 		return;
 
-	if (point_precedes(event->event_point, point_intersection)) {
+	if (point_precedes(get_event_point(event), point_intersection)) {
 		tree_insert(events, point_intersection, new_event(0, point_intersection, s1, s2), point_precedes);
 		list_insert_first(intersections, point_intersection);
 	}
+
 }
 
 /**
@@ -181,7 +181,16 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 	assert(status);
 	assert(events);
 	assert(intersections);
-	// TODO
+	struct Segment *s1=get_event_segment1(event);
+	struct Segment *s2=get_event_segment2(event);
+	struct list_node_t *node1 = list_find_node(status,s1);
+	struct list_node_t *node2 = list_find_node(status,s2);
+	list_swap_nodes_data(node1,node2);
+	if(get_predecessor(node2)!=NULL)
+		test_and_set_intersection(get_list_node_data(get_predecessor(node2)),get_list_node_data(node2),event,events,intersections);
+	if(get_successor(node1)!=NULL)
+		test_and_set_intersection(get_list_node_data(get_successor(node1)),get_list_node_data(node1),event,events,intersections);
+	tree_remove(events,get_event_point(event),point_precedes);
 }
 
 /**
@@ -202,7 +211,27 @@ static void handle_begin_event(struct Event * event, struct list_t * status, str
 	assert(status);
 	assert(events);
 	assert(intersections);
-	// TODO
+	struct list_node_t *curr = get_list_head(status);
+	struct Rational x = (get_x(get_event_point(event)));
+	struct Segment *s1=get_event_segment1(event);
+	while(curr!=NULL && segment_precedes(get_event_segment1(event),get_list_node_data(curr),x)) {
+		curr= get_successor(curr);
+	}
+	if(curr==NULL)
+		list_insert_last(status,get_event_segment1(event));
+	else if(get_predecessor(curr)==NULL)
+		list_insert_first(status,get_event_segment1(event));
+	else {
+		curr=get_predecessor(curr);
+		list_insert_after(status,get_event_segment1(event),curr);
+	}
+	struct list_node_t *node1 = list_find_node(status,s1);
+	if(get_successor(node1)!=NULL)
+		test_and_set_intersection(s1,get_list_node_data(get_successor(node1)),event,events,intersections);
+	/*if(get_predecessor(node1)!=NULL)
+		test_and_set_intersection(s1,get_list_node_data(get_predecessor(node1)),event,events,intersections);
+		*/
+	tree_remove(events,get_event_point(event),point_precedes);
 }
 
 /**
@@ -223,10 +252,44 @@ static void handle_end_event(struct Event * event, struct list_t * status, struc
 	assert(status);
 	assert(events);
 	assert(intersections);
-	// TODO
+	struct Segment *s1 = get_event_segment1(event);
+	struct list_node_t *node1 = list_find_node(status,s1);
+	struct Segment *predS1 = NULL;
+	struct Segment *succS1 = NULL;
+	if (get_predecessor(node1)!=NULL)
+		predS1 = get_list_node_data(get_predecessor(node1));
+	if(get_successor(node1)!=NULL)
+		succS1 = get_list_node_data(get_successor(node1));
+	if(predS1!=NULL && succS1 !=NULL)
+		test_and_set_intersection(predS1,succS1,event,events,intersections);
+	list_remove_node(status,node1);
+	tree_remove(events,get_event_point(event),point_precedes);
 }
 
 struct list_t * BentleyOttmann(const struct list_t * segments) {
 	assert(segments);
-	// TODO
+	struct list_t *intersections = new_list();
+	struct list_t *status = new_list();
+	struct tree_t *tree = initialize_events(segments);
+	struct Point *currentPoint = get_tree_node_key(tree_find_min(get_root(tree)));
+	struct tree_node_t *successor = NULL;
+	struct Event *event = get_tree_node_data(tree_find_min(get_root(tree)));
+	while(get_tree_size(tree)!=0) {
+		if(get_event_type(event)==1) {
+			handle_begin_event(event,status,tree,intersections);
+		}
+		else if (get_event_type(event)==0) {
+			handle_intersection_event(event,status,tree,intersections);
+		}
+		else if (get_event_type(event)==2)
+			handle_end_event(event,status,tree,intersections);
+		successor=tree_find_successor(get_root(tree),currentPoint,point_precedes);
+		if(successor!=NULL) {
+			currentPoint = get_tree_node_key(successor);
+			event = get_tree_node_data(successor);
+		}
+		view_list(status,print_segment);
+	}
+	return intersections;
 }
+
