@@ -1,14 +1,6 @@
-# Default ignored files
-/shelf/
-/workspace.xml
-/httpRequests/
-/dataSources/
-/dataSources.local.xml
-
-# gitignore la maintenant
+*.h
 canevas/obj/
 canevas/.idea/
 *.o
 canevas/runtest.exe
 *.xml
-
