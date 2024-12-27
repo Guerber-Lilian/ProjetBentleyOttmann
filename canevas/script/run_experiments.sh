@@ -38,8 +38,22 @@ out_filename="$2"
 # Pour chaque exécution, vous devez écrire une ligne dans le fichier
 # $out_filename avec 6 colonnes :
 # Colonne 1 : nombre des sommets du graphe
-# Colonne 2 : paramètre concernant la densité du graphe
+# Colonne 2 : paramètre concernant la range
 # Colonne 3 : numéro de l'instance avec ces paramètres
 # Colonnes 4-5 : résultats obtenus par l'exécution du programme "./expe"
 # Les colonnes sont séparées par une espace.
+echo "" > $out_filename
 
+for i in $(ls -v $dir); do
+  nbrSeg=$(echo "$i" | cut -f 1 -d -)
+  range=$(echo "$i" | cut -f 2 -d -)
+  nrInst=$(echo "$i" | cut -f 3 -d -)
+
+  output=$(./expe "$dir/$i" 2>/dev/null)
+  if [[ $? -ne 0 ]]; then
+    output="N/A N/A"
+  fi
+
+
+  echo "$nbrSeg $range $nrInst $output" >> "$out_filename"
+done

@@ -168,7 +168,7 @@ fi
 for i in $(seq 1 "$nb_instances"); do
   for j in $(seq "$nb_segments_min" "$nb_segments_step" "$nb_segments_max"); do
       for k in $(seq "$r_min" "$r_step" "$r_max"); do
-        ./generate_instance.sh "$dir/$j:$k:$i" "$j" "$k"
+        ./generate_instance.sh "$dir/$j-$k-$i" "$j" "$k"
       done
   done
 done

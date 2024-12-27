@@ -857,11 +857,6 @@ void test_list() {
 ///////////////////////////////////////////////////////////////////////
 
 // Tests Point
-static int compare_Point(struct Point *p1, struct Point *p2) {
-	if (eq(get_x(p1), get_x(p2)) && eq(get_y(p1), get_y(p2)))
-		return 1;
-	return 0;
-}
 
 static void tests_geometry_Point_creation_get_set() {
 	struct Rational x = {1, 2};
@@ -1036,6 +1031,10 @@ void tests_geometry() {
 	tests_geometry_intersection();
 	printf("==============================\n");
 }
+
+///////////////////////////////////////////////////////////////////////
+////////////////////////// INTERSECTION ///////////////////////////////
+///////////////////////////////////////////////////////////////////////
 void test_file_input() {
 	struct list_t *segment=load_segments("input");
 	view_list(segment,print_segment);
@@ -1060,7 +1059,7 @@ void test_file_output() {
 	save_intersections("test",L2);
 }
 void test_all_pairs() {
-	struct list_t *segment_input=load_segments("input");
+	struct list_t *segment_input=load_segments("data/input");
 	struct list_t *segment_output=all_pairs(segment_input);
 	save_intersections("intersect",segment_output);
 }

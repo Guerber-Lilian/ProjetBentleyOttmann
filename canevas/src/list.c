@@ -138,7 +138,7 @@ void view_list(const struct list_t *L, void (*viewData)(const void *)) {
             viewData(view->data);
 
         if(view->successor != NULL)
-            printf(",");
+            printf(";");
 
         view = view->successor;
     }

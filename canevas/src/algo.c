@@ -16,9 +16,9 @@
 // point sur le membre endpoint2 de la struct Segment.
 struct list_t * load_segments(const char * input_filename) {
 	// Ouvre input car on est sur windows (a voir comment travailler avec linux)
-	char chemin [100];
-	snprintf(chemin,100,"data/%s",input_filename);
-	FILE* input  = fopen(chemin, "r");
+	//char chemin [100];
+	//snprintf(chemin,100,"data/%s",input_filename);
+	FILE* input  = fopen(input_filename, "r");
 	if (input == NULL)
 		ShowMessage("input n'existe pas. Impossible de travailler avec.", 1);
 
@@ -80,7 +80,7 @@ struct list_t * all_pairs(const struct list_t * segments) {
 //////////////////// ALGORITHME DE Bentley-Ottmann ///////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-struct Event * new_event(int type, struct Point * event_point, struct Segment * s1, struct Segment * s2) {
+/*struct Event * new_event(int type, struct Point * event_point, struct Segment * s1, struct Segment * s2) {
 	struct Event *newevent = malloc(sizeof(struct Event));
 	newevent->type = type;
 	newevent->event_point = event_point;
@@ -120,7 +120,7 @@ struct Segment * get_event_segment2(const struct Event * event) {
  * @param[in] segments
  * @return l'arbre des événements connus d'avance
  */
-static struct tree_t * initialize_events(const struct list_t * segments) {
+/*static struct tree_t * initialize_events(const struct list_t * segments) {
 	assert(segments);
 	struct tree_t *event_tree = new_tree();
 
@@ -132,7 +132,7 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 	}
 
 	return event_tree;
-}
+}*/
 
 /**
  * Vérifie si les segments \p s1 et \p s2 s'intersectent après la position de
@@ -146,7 +146,7 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
  * @param[in,out] events
  * @param[in,out] intersections
  */
-static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, struct Event * event, struct tree_t * events, struct list_t * intersections) {
+/*static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, struct Event * event, struct tree_t * events, struct list_t * intersections) {
 	assert(s1);
 	assert(s2);
 	assert(event);
@@ -161,7 +161,7 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 		tree_insert(events, point_intersection, new_event(0, point_intersection, s1, s2), point_precedes);
 		list_insert_first(intersections, point_intersection);
 	}
-}
+}*/
 
 /**
  * Gestion de l'événement \p event de type intersection.
@@ -176,13 +176,13 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
  * @param[in,out] events
  * @param[in,out] intersections
  */
-static void handle_intersection_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
+/*static void handle_intersection_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
 	assert(event);
 	assert(status);
 	assert(events);
 	assert(intersections);
 	// TODO
-}
+}*/
 
 /**
  * Gestion de l'événement \p event de type begin.
@@ -197,13 +197,13 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
  * @param[in,out] events
  * @param[in,out] intersections
  */
-static void handle_begin_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
+/*static void handle_begin_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
 	assert(event);
 	assert(status);
 	assert(events);
 	assert(intersections);
 	// TODO
-}
+}*/
 
 /**
  * Gestion de l'événement \p event de type end.
@@ -218,7 +218,7 @@ static void handle_begin_event(struct Event * event, struct list_t * status, str
  * @param[in,out] events
  * @param[in,out] intersections
  */
-static void handle_end_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
+/*static void handle_end_event(struct Event * event, struct list_t * status, struct tree_t * events, struct list_t * intersections) {
 	assert(event);
 	assert(status);
 	assert(events);
@@ -229,4 +229,4 @@ static void handle_end_event(struct Event * event, struct list_t * status, struc
 struct list_t * BentleyOttmann(const struct list_t * segments) {
 	assert(segments);
 	// TODO
-}
+}*/
