@@ -856,12 +856,13 @@ void test_list() {
 //////////////////////////// GEOMETRY /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
-// Tests Point
 static int compare_Point(struct Point *p1, struct Point *p2) {
 	if (eq(get_x(p1), get_x(p2)) && eq(get_y(p1), get_y(p2)))
 		return 1;
 	return 0;
 }
+
+// Tests Point
 
 static void tests_geometry_Point_creation_get_set() {
 	struct Rational x = {1, 2};
@@ -1036,8 +1037,12 @@ void tests_geometry() {
 	tests_geometry_intersection();
 	printf("==============================\n");
 }
+
+///////////////////////////////////////////////////////////////////////
+////////////////////////// INTERSECTION ///////////////////////////////
+///////////////////////////////////////////////////////////////////////
 void test_file_input() {
-	struct list_t *segment=load_segments("input");
+	struct list_t *segment=load_segments("data/input");
 	view_list(segment,print_segment);
 }
 void test_file_output() {
@@ -1060,9 +1065,20 @@ void test_file_output() {
 	save_intersections("test",L2);
 }
 void test_all_pairs() {
-	struct list_t *segment_input=load_segments("input");
+	struct list_t *segment_input=load_segments("data/input");
 	struct list_t *segment_output=all_pairs(segment_input);
 	save_intersections("intersect",segment_output);
+}
+
+void tests_intersection() {
+	printf("==============================\n");
+	printf("     Tests Intersection\n");
+	printf("==============================\n");
+	printf("Test file input : \n");
+	test_file_input();
+	test_file_output();
+	test_all_pairs();
+	printf("\n==============================\n");
 }
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// TREE /////////////////////////////////
@@ -1573,25 +1589,6 @@ void test_tree_remove() {
 	tree_insert(t4,key4,i4,intSmallerThan);
 	CheckTest("Exception found in test_tree_remove1",tree_remove(t1,key1,intSmallerThan)!=i1);
 	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t1),get_root(t4))!=1);
-	struct tree_t *t5 = new_tree();
-	tree_insert(t5,key1,i1,intSmallerThan);
-	tree_insert(t5,key2,i2,intSmallerThan);
-	tree_insert(t5,key3,i3,intSmallerThan);
-	tree_insert(t5,key4,i4,intSmallerThan);
-	view_tree(t5,viewInt,viewInt);
-	printf("je suis la\n");
-	viewInt(tree_remove(t5,key1,intSmallerThan));
-	view_tree(t5,viewInt,viewInt);
-	printf("je suis la\n");
-	viewInt(tree_remove(t5,key2,intSmallerThan));
-	view_tree(t5,viewInt,viewInt);
-	printf("je suis la\n");
-	viewInt(tree_remove(t5,key3,intSmallerThan));
-	view_tree(t5,viewInt,viewInt);
-	printf("je suis la\n");
-	viewInt(tree_remove(t5,key4,intSmallerThan));
-	printf("ici");
-	view_tree(t5,viewInt,viewInt);
 }
 
 void test_tree() {
@@ -1626,64 +1623,34 @@ void test_tree() {
 	test_tree_find_successor();
 	test_tree_remove();
 	printf("Tests Tree : %d/%d\n\n", tests_succés, tests_general);
+	printf("Test print Arbre :\n");
+	test_view_tree();
+	printf("==============================\n");
 }
 
-static struct tree_t * initialize_events(const struct list_t * segments) {
-	struct tree_t *event_tree = new_tree();
-	struct list_node_t *curr = get_list_head(segments);
-	while(curr!=NULL) {
-		struct Segment *temp = get_list_node_data(curr);
-		tree_insert(event_tree, temp->endpoint1, new_event(1, temp->endpoint1, temp, NULL), point_precedes);
-		tree_insert(event_tree, temp->endpoint2, new_event(2, temp->endpoint2, temp, NULL), point_precedes);
-		curr = get_successor(curr);
-	}
-
-	return event_tree;
-}
+///////////////////////////////////////////////////////////////////////
+///////////////////////////// OTTOMAN /////////////////////////////////
+///////////////////////////////////////////////////////////////////////
 
 void test_ottoman() {
-	struct list_t *donne = new_list();
-	struct list_t *intersection = new_list();
-	struct Rational r1;
-	set_numerator(&r1,1);
-	set_denominator(&r1,1);
-	struct Rational r2;
-	set_numerator(&r2,1);
-	set_denominator(&r2,1);
-	struct Rational r3;
-	set_numerator(&r3,4);
-	set_denominator(&r3,1);
-	struct Rational r4;
-	set_numerator(&r4,4);
-	set_denominator(&r4,1);
-	struct Rational r5;
-	set_numerator(&r5,1);
-	set_denominator(&r5,1);
-	struct Rational r6;
-	set_numerator(&r6,4);
-	set_denominator(&r6,1);
-	struct Rational r7;
-	set_numerator(&r7,4);
-	set_denominator(&r7,1);
-	struct Rational r8;
-	set_numerator(&r8,1);
-	set_denominator(&r8,1);
-	struct Point *p1 = new_point(r1,r2);
-	struct Point *p2 = new_point(r3,r4);
-	struct Point *p3 = new_point(r5,r6);
-	struct Point *p4 = new_point(r7,r8);
-	struct Segment *s1=new_segment(p1,p2);
-	struct Segment *s2=new_segment(p3,p4);
-	list_insert_first(donne,s1);
-	list_insert_first(donne,s2);
-	struct tree_t *enviedecreuver=new_tree();
-	enviedecreuver=initialize_events(donne);
-	view_tree(enviedecreuver,print_point,NULL);
-	printf("ici\n");
-	tree_remove(enviedecreuver,get_endpoint1(s2),point_precedes);
-	view_tree(enviedecreuver,print_point,NULL);
-	//intersection = BentleyOttmann(donne);
-	//view_list(intersection,print_point);
+	struct list_t *segments = load_segments("data/input");
+	printf("segments de base\n");
+	view_list(segments, print_segment);
+	printf("\ntests_ottoman\n");
+	struct list_t *intersection = BentleyOttmann(segments);
+}
+
+void test_event_setget() {
+	struct Rational x1 = {1,2}, y1 = {3,4}, x2 = {5,6}, y2 = {7,8};
+	struct Segment *s1 = new_segment(new_point(x1, y1), new_point(x2, y2));
+	struct Event *event1 = new_event(0, get_endpoint1(s1), s1, NULL);
+
+	CheckTest("Erreur dans event_setget event1", get_event_point(event1) != new_point(x1,y1));
+}
+
+
+void tests_ottoman() {
+
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -1697,16 +1664,12 @@ int main() {
 	test_list();
 	//tests_geometry
 	tests_geometry();
-
-	test_file_output();
-	test_file_input();
-	test_all_pairs();
-
+	//tests_tree
 	test_tree();
-	//test_ottoman();
-	// ATTENTION!!!
-	// generate_collection devient TRES lent quand on a des segments + de ~50
-	// mais genre vraiment lent, 30 minute lent. overide les parametre par defaut
-	// Si tu veut generer des segment aleatoire
+	//tests_intersection
+	tests_intersection();
+	//test_ottoman
+	test_ottoman();
+
 	return 0;
 }

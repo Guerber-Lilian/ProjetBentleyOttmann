@@ -108,6 +108,12 @@ int segment_precedes(const struct Segment *s1, const struct Segment *s2, struct 
     struct Rational d = rsub(s2->endpoint1->y, rmul(c, s2->endpoint1->x)); // y = cx + d ==> d = y - cx
     struct Rational y2=rmul(c,x0);
     y1=radd(y1,d);
+
+    if (eq(y1, y2)) {
+        struct Rational casSpecial = {1,100};
+        return segment_precedes(s1, s2, rsub(x0, casSpecial));
+    }
+
     return gt(y1,y2);
 
 }
@@ -204,18 +210,22 @@ int do_intersect(const struct Segment *s1, const struct Segment *s2) {
     return 0; // Doesn't fall in any of the above cases
 }
 
+static int compare_Point(struct Point *p1, struct Point *p2) {
+    if (eq(get_x(p1), get_x(p2)) && eq(get_y(p1), get_y(p2)))
+        return 1;
+    return 0;
+}
+
 struct Point *get_intersection_point(const struct Segment *s1, const struct Segment *s2) {
     assert(s1);
     assert(s2);
 
-    if (eq(get_y(get_endpoint1(s1)), get_y(get_endpoint2(s1))) || eq(get_y(get_endpoint1(s2)), get_y(get_endpoint2(s2))))
+    if (eq(get_x(get_endpoint1(s1)), get_x(get_endpoint2(s1))) || eq(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2))))
        ShowMessage("Segment ne peut pas etre verticale", 1);
 
     int intersectSituation = do_intersect(s1, s2);
 
-    if (intersectSituation == 2)
-        ShowMessage("Deux segments ne peut pas etre colinéaire", 1);
-    if (intersectSituation == 0)
+    if (intersectSituation != 1)
         return NULL;
 
     // Calcul equation du segment s1 de forme y = a*x + b
@@ -231,6 +241,11 @@ struct Point *get_intersection_point(const struct Segment *s1, const struct Segm
     const struct Rational intersection_y = radd(rmul(a, intersection_x), b); // y = ax + b (subtitut x)
 
     struct Point *intersection_point = new_point(intersection_x, intersection_y);
+
+    if (compare_Point(intersection_point, get_endpoint1(s1)) || compare_Point(intersection_point,get_endpoint2(s1)))
+        ShowMessage("Deux evenement sur le meme point (s1 et intersection)", 1);
+    if (compare_Point(intersection_point, get_endpoint1(s2)) || compare_Point(intersection_point,get_endpoint2(s2)))
+        ShowMessage("Deux evenement sur le meme point (s2 et intersection)", 1);
 
     return intersection_point;
 }

@@ -1,7 +1,6 @@
 #include "tree.h"
 
 #include <assert.h>
-#include <geometry.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -379,58 +378,68 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
  */
 static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
+	/*void *datatemp = NULL;
+	if(key==get_tree_node_key(*curr)) {
+		datatemp = get_tree_node_data(*curr);
+		free(*curr);
+		return get_tree_node_data(datatemp);
+	}
+	if(precedes(key,get_tree_node_key(*curr)))
+		return remove_tree_node(&(*curr)->left,key,precedes);
+	if(!precedes(key,get_tree_node_key(*curr)))
+		return remove_tree_node(&(*curr)->right,key,precedes);
+	*/
 	struct tree_node_t *temp;
-	void *data=NULL;
+	void *data;
 	if(precedes(key,get_tree_node_key(*curr))&&get_left(*curr)!=NULL) {
 		temp=get_left(*curr);
 		data = remove_tree_node(&temp,key,precedes);
 		set_left(*curr,temp);
-
+		return data;
 	}
 	if(precedes(get_tree_node_key(*curr),key)&&get_right(*curr)!=NULL) {
 		temp=get_right(*curr);
 		data = remove_tree_node(&temp,key,precedes);
 		set_right(*curr,temp);
+		return data;
 	}
-	if(!precedes(key, get_tree_node_key(*curr)) && !precedes(get_tree_node_key(*curr), key)) {
+
+	data=get_tree_node_data(*curr);
+
+	if(get_tree_node_key(*curr)==key) {
 		if(get_left(*curr)==NULL&&get_right(*curr)==NULL) {
 			data=get_tree_node_data(*curr);
-			viewInt(get_tree_node_key(*curr));
 			free(*curr);
 			*curr=NULL;
 			return data;
 		}
 		if(get_left(*curr)!=NULL&&get_right(*curr)!=NULL) {
 			struct tree_node_t *successor = tree_find_successor(*curr, key, precedes);
-			data=get_tree_node_data(*curr);
-			set_tree_node_data(*curr,get_tree_node_data(successor));
-			set_tree_node_key(*curr,get_tree_node_key(successor));
 			temp = get_right(*curr);
-			viewInt(get_tree_node_key(temp));
 			remove_tree_node(&temp, get_tree_node_key(successor), precedes);
+			set_tree_node_data(*curr, get_tree_node_data(successor));
+			set_tree_node_key(*curr, get_tree_node_key(successor));
 			set_right(*curr, temp);
-			viewInt(get_tree_node_key(*curr));
 			return data;
 		}
+
 		if(get_left(*curr)==NULL) {
 			temp=get_right(*curr);
 			data=get_tree_node_data(*curr);
-			viewInt(get_tree_node_key(*curr));
-			viewInt(get_tree_node_key(temp));
 			free(*curr);
 			*curr=temp;
 			return data;
 		}
+
 		if(get_right(*curr)==NULL) {
 			temp=get_left(*curr);
 			data=get_tree_node_data(*curr);
-			viewInt(get_tree_node_key(*curr));
 			free(*curr);
 			*curr=temp;
 			return data;
 		}
 	}
-	return data;
+	return NULL;
 }
 
 // NB : Utiliser la fonction récursive remove_tree_node.
