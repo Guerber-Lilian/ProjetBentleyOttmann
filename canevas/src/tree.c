@@ -391,6 +391,7 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 	*/
 	struct tree_node_t *temp;
 	void *data;
+
 	if(precedes(key,get_tree_node_key(*curr))&&get_left(*curr)!=NULL) {
 		temp=get_left(*curr);
 		data = remove_tree_node(&temp,key,precedes);
@@ -403,33 +404,34 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 		set_right(*curr,temp);
 		return data;
 	}
+
+	data=get_tree_node_data(*curr);
+
 	if(get_tree_node_key(*curr)==key) {
 		if(get_left(*curr)==NULL&&get_right(*curr)==NULL) {
-			data=get_tree_node_data(*curr);
 			free(*curr);
 			*curr=NULL;
 			return data;
 		}
 		if(get_left(*curr)!=NULL&&get_right(*curr)!=NULL) {
 			struct tree_node_t *successor = tree_find_successor(*curr, key, precedes);
-			data=get_tree_node_data(*curr);
-			set_tree_node_data(*curr,get_tree_node_data(successor));
-			set_tree_node_key(*curr,get_tree_node_key(successor));
 			temp = get_right(*curr);
 			remove_tree_node(&temp, get_tree_node_key(successor), precedes);
+			set_tree_node_data(*curr, get_tree_node_data(successor));
+			set_tree_node_key(*curr, get_tree_node_key(successor));
 			set_right(*curr, temp);
 			return data;
 		}
+
 		if(get_left(*curr)==NULL) {
 			temp=get_right(*curr);
-			data=get_tree_node_data(*curr);
 			free(*curr);
 			*curr=temp;
 			return data;
 		}
+
 		if(get_right(*curr)==NULL) {
 			temp=get_left(*curr);
-			data=get_tree_node_data(*curr);
 			free(*curr);
 			*curr=temp;
 			return data;
