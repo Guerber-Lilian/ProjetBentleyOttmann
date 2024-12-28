@@ -1573,6 +1573,25 @@ void test_tree_remove() {
 	tree_insert(t4,key4,i4,intSmallerThan);
 	CheckTest("Exception found in test_tree_remove1",tree_remove(t1,key1,intSmallerThan)!=i1);
 	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t1),get_root(t4))!=1);
+	struct tree_t *t5 = new_tree();
+	tree_insert(t5,key1,i1,intSmallerThan);
+	tree_insert(t5,key2,i2,intSmallerThan);
+	tree_insert(t5,key3,i3,intSmallerThan);
+	tree_insert(t5,key4,i4,intSmallerThan);
+	view_tree(t5,viewInt,viewInt);
+	printf("je suis la\n");
+	viewInt(tree_remove(t5,key1,intSmallerThan));
+	view_tree(t5,viewInt,viewInt);
+	printf("je suis la\n");
+	viewInt(tree_remove(t5,key2,intSmallerThan));
+	view_tree(t5,viewInt,viewInt);
+	printf("je suis la\n");
+	viewInt(tree_remove(t5,key3,intSmallerThan));
+	view_tree(t5,viewInt,viewInt);
+	printf("je suis la\n");
+	viewInt(tree_remove(t5,key4,intSmallerThan));
+	printf("ici");
+	view_tree(t5,viewInt,viewInt);
 }
 
 void test_tree() {
@@ -1607,6 +1626,19 @@ void test_tree() {
 	test_tree_find_successor();
 	test_tree_remove();
 	printf("Tests Tree : %d/%d\n\n", tests_succés, tests_general);
+}
+
+static struct tree_t * initialize_events(const struct list_t * segments) {
+	struct tree_t *event_tree = new_tree();
+	struct list_node_t *curr = get_list_head(segments);
+	while(curr!=NULL) {
+		struct Segment *temp = get_list_node_data(curr);
+		tree_insert(event_tree, temp->endpoint1, new_event(1, temp->endpoint1, temp, NULL), point_precedes);
+		tree_insert(event_tree, temp->endpoint2, new_event(2, temp->endpoint2, temp, NULL), point_precedes);
+		curr = get_successor(curr);
+	}
+
+	return event_tree;
 }
 
 void test_ottoman() {
@@ -1644,7 +1676,13 @@ void test_ottoman() {
 	struct Segment *s2=new_segment(p3,p4);
 	list_insert_first(donne,s1);
 	list_insert_first(donne,s2);
-	intersection = BentleyOttmann(donne);
+	struct tree_t *enviedecreuver=new_tree();
+	enviedecreuver=initialize_events(donne);
+	view_tree(enviedecreuver,print_point,NULL);
+	printf("ici\n");
+	tree_remove(enviedecreuver,get_endpoint1(s2),point_precedes);
+	view_tree(enviedecreuver,print_point,NULL);
+	//intersection = BentleyOttmann(donne);
 	//view_list(intersection,print_point);
 }
 
@@ -1665,7 +1703,7 @@ int main() {
 	test_all_pairs();
 
 	test_tree();
-	test_ottoman();
+	//test_ottoman();
 	// ATTENTION!!!
 	// generate_collection devient TRES lent quand on a des segments + de ~50
 	// mais genre vraiment lent, 30 minute lent. overide les parametre par defaut
