@@ -16,9 +16,9 @@
 // point sur le membre endpoint2 de la struct Segment.
 struct list_t * load_segments(const char * input_filename) {
 	// Ouvre input car on est sur windows (a voir comment travailler avec linux)
-	char chemin [100];
-	snprintf(chemin,100,"data/%s",input_filename);
-	FILE* input  = fopen(chemin, "r");
+	//char chemin [100];
+	//snprintf(chemin,100,"data/%s",input_filename);
+	FILE* input  = fopen(input_filename, "r");
 	if (input == NULL)
 		ShowMessage("input n'existe pas. Impossible de travailler avec.", 1);
 
@@ -290,9 +290,8 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 	struct list_t *status = new_list();
 
 	struct tree_t *tree = initialize_events(segments);
-	struct Point *currentPoint = get_tree_node_key(tree_find_min(get_root(tree)));
-	struct tree_node_t *successor = NULL;
-	struct Event *event = get_tree_node_data(tree_find_min(get_root(tree)));
+	struct tree_node_t *successor = tree_find_min(get_root(tree));
+	struct Event *event = get_tree_node_data(successor);
 
 	while(get_tree_size(tree)!=0) {
 		switch (get_event_type(event)) {
@@ -309,16 +308,13 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 				ShowMessage("Event invalide, sortie du programme", 1);
 				break;
 		}
-
-		successor=tree_find_successor(get_root(tree),currentPoint,point_precedes);
-		if(successor!=NULL) {
-			currentPoint = get_tree_node_key(successor);
+		if(get_tree_size(tree)!=0) {
+			successor=tree_find_min(get_root(tree));
 			event = get_tree_node_data(successor);
 		}
 		view_list(status,print_segment);
 		printf("\n");
 	}
-	view_list(intersections, print_point);
 	return intersections;
 }
 

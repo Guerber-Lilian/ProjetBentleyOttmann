@@ -1568,6 +1568,8 @@ void test_tree_remove() {
 	struct tree_t *t2 = new_tree();
 	struct tree_t *t3 = new_tree();
 	struct tree_t *t4 = new_tree();
+	struct tree_t *t5 = new_tree();
+	struct tree_t *t6 = new_tree();
 	tree_insert(t1,key1,i1,intSmallerThan);
 	tree_insert(t1,key2,i2,intSmallerThan);
 	tree_insert(t1,key3,i3,intSmallerThan);
@@ -1589,6 +1591,19 @@ void test_tree_remove() {
 	tree_insert(t4,key4,i4,intSmallerThan);
 	CheckTest("Exception found in test_tree_remove1",tree_remove(t1,key1,intSmallerThan)!=i1);
 	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t1),get_root(t4))!=1);
+	tree_insert(t5,key1,i1,intSmallerThan);
+	tree_insert(t5,key2,i2,intSmallerThan);
+	tree_insert(t5,key3,i3,intSmallerThan);
+	tree_insert(t5,key4,i4,intSmallerThan);
+	printf("ici\n");
+	view_tree(t5,viewInt,viewInt);
+	tree_remove(t5,key1,intSmallerThan);
+	tree_remove(t5,key2,intSmallerThan);
+	tree_remove(t5,key3,intSmallerThan);
+	tree_remove(t5,key4,intSmallerThan);
+	printf("iciiii\n");
+	view_tree(t5,viewInt,viewInt);
+	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t6),get_root(t5))!=1);
 }
 
 void test_tree() {
@@ -1638,6 +1653,7 @@ void test_ottoman() {
 	view_list(segments, print_segment);
 	printf("\ntests_ottoman\n");
 	struct list_t *intersection = BentleyOttmann(segments);
+	view_list(intersection,print_point);
 }
 
 void test_event_setget() {
