@@ -9,6 +9,7 @@
 //A COMMENTER SI TU UTILISE LINUX!!!
 #include <windows.h>
 
+
 int main(int argc, char *argv[]) {
 	if (argc != 2)
 		ShowMessage("expe:main: invalid number of arguments", 1);
@@ -32,7 +33,7 @@ int main(int argc, char *argv[]) {
 
 	//start = clock();
 	QueryPerformanceCounter(&start);
-	//intersections = BentleyOttmann(segments);
+	intersections = BentleyOttmann(segments);
 	//end = clock();
 	QueryPerformanceCounter(&end);
 	double cpu_time_used1 = (double)(end.QuadPart - start.QuadPart) / frequence.QuadPart;

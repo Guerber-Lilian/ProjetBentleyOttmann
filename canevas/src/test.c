@@ -719,23 +719,6 @@ void test_view_list() {
 	view_list(L,viewInt);
 	printf("\n");
 
-	//fonctionnel avec rationnele mais message d'ereur dans l'invite de commande car le parametre de
-	//print_rational ne correspond pas a celui attendu par la fonction view_list
-	/*struct Rational * i4 = malloc(sizeof(struct Rational));
-	struct Rational * i5 = malloc(sizeof(struct Rational));
-	struct Rational * i6 = malloc(sizeof(struct Rational));
-	set_numerator(i4,609865);
-	set_denominator(i4,9442794892);
-	set_numerator(i5,6098650494);
-	set_denominator(i5,9442794892);
-	set_numerator(i6,609865047);
-	set_denominator(i6,9442799294);
-	struct list_t *L2=new_list();
-	list_insert_last(L2, i4);
-	list_insert_last(L2, i5);
-	list_insert_last(L2, i6);
-	view_list(L2,print_rational);
-	*/
 
 }
 void test_delete_list() {
@@ -754,6 +737,51 @@ void test_delete_list() {
 	delete_list(L,freeInt);
 	CheckTest("Exception found in test_delete_list1", L->head!=NULL);
 	CheckTest("Exception found in test_delete_list2", L->tail!=NULL);
+}
+
+static void view_list_inverse(const struct list_t *L, void (*viewData)(const void *)) {
+	struct list_node_t *view = L->tail;
+	printf("[");
+	while (view != NULL) {
+		if (viewData != NULL)
+			viewData(view->data);
+
+		if(view->predecessor != NULL)
+			printf(";");
+
+		view = view->predecessor;
+	}
+	printf("]");
+}
+
+void test_print_inverser() {
+	int i1 = 1, i2 = 2, i3 = 3;
+
+	struct list_t * L = new_list();
+	printf("Liste Vide : ");
+	view_list_inverse(L,viewInt);
+	printf("\n");
+
+	printf("Liste 1 element inverse [1] : ");
+	list_insert_last(L, &i1);
+	struct list_node_t *node1 = list_find_node(L, &i1);
+	view_list_inverse(L,viewInt);
+	printf("\n");
+
+	printf("Liste 2 elements inverse [2,1] : ");
+	list_insert_after(L, &i2, node1);
+	struct list_node_t *node2 = list_find_node(L, &i2);
+	view_list_inverse(L,viewInt);
+	printf("\n");
+
+	printf("Liste 3 elements inverse [3,2,1] : ");
+	list_insert_after(L, &i3, node2);
+	struct list_node_t *node3 = list_find_node(L, &i3);
+	view_list_inverse(L,viewInt);
+	printf("\n");
+
+	list_swap_nodes_data(node1, node3);
+	view_list_inverse(L, viewInt);
 }
 void test_list() {
 	tests_general = 0;
@@ -786,70 +814,10 @@ void test_list() {
 	test_list_insert_first();
 	printf("Tests Listes : %d/%d\n\n", tests_succés, tests_general);
 	test_view_list();
+	test_print_inverser();
 	printf("==============================\n");
 
 }
-/*void test_setter() {
-	void *data1=(void*) 5;
-	void *data2=(void*) 3;
-	void *data3=(void*) new_list_node(data1);
-	struct list_node_t *node1=new_list_node(data1);
-	struct list_node_t *node2=new_list_node(data2);
-	test_set_successor(node1,node2);
-	test_set_successor(node1,NULL);
-	test_set_predecessor(node1,node2);
-	test_set_predecessor(node1,NULL);
-	test_set_list_node_data(node1,data1);
-	test_set_list_node_data( node2,data3);
-	//test dans la fonction set_data bien fonctionnelle
-	//test_set_list_node_data(node2,NULL);
-	printf("raclette");
-}*/
-/*void test_getter() {
-	void *data1=(void*) 5;
-	void *data3=(void*) new_list_node(data1);
-	struct list_node_t *node1=new_list_node(data1);
-	struct list_node_t *node2=new_list_node(data3);
-	set_predecessor(node1,node2);
-	get_predecessor(node1);
-	get_predecessor(node2);
-	get_successor(node1);
-	get_successor(node2);
-	printf("eau");
-}*/
-
-/*void test_new_node() {
-	void *data1=(void*) 5;
-	void *data3=(void*) new_list_node(data1);
-	test_new_list_node(data1);
-	test_new_list_node(data3);
-	test_new_list_node(NULL);
-	free(data3);
-}*/
-/*void test_insert() {
-	void *data1=(void*) 5;
-	void *data2=(void*) 3;
-	void *data3=(void*) new_list_node(data1);
-	//void *data4=(void*) 6;
-	//void *data5=(void*) 7;
-	struct list_t *listfirst = new_list();
-	test_list_insert_first(listfirst,data2);
-	test_list_insert_first(listfirst,data1);
-	test_list_insert_first(listfirst,data3);
-	free(listfirst);
-	struct list_t *listlast = new_list();
-	test_list_insert_lastt(listlast,data2);
-	test_list_insert_lastt(listlast,data1);
-	test_list_insert_lastt(listlast,data3);
-	test_list_insert_last();
-	//test_list_insert_after(listlast,data4,listlast->head);
-	free(listlast);
-	struct list_t *listafter = new_list();
-	//erreur mais je sais pas si on peut le faire dans une liste vide
-	//test_list_insert_after(listafter,data1,NULL);
-	free(listafter);
-	printf("fromage");
-}*/
 
 
 ///////////////////////////////////////////////////////////////////////
@@ -995,6 +963,15 @@ void tests_geometry_intersection() {
 
 	CheckTest("Intersection invalide pour point non simplifié", !compare_Point(intersection, nintersectionVoulue));
 
+	// CAS INTERSECTION BEGIN
+	// Point 1 = -1,4; Point 2 = 3,0 ==> Segment 1 // Point 1 = 0,5/2; Point 2 = 8,1 ==> Segment 2
+	const struct Rational bx1 = {-1,1}, by1 = {4,1}, bx2 = {3,1}, by2 = {0,1}, bx3 = {0,1}, by3 = {5,2}, bx4 = {8,1}, by4 = {1,1};
+	struct Point *bPoint1 = new_point(bx1,by1), *bPoint2 = new_point(bx2,by2), *bPoint3 = new_point(bx3,by3), *bPoint4 = new_point(bx4,by4);
+	struct Segment *bSegment1 = new_segment(bPoint1,bPoint2), *bSegment2 = new_segment(bPoint3,bPoint4);
+
+	printf("\nVa niquer ta mère\n");
+	intersection = get_intersection_point(bSegment1, bSegment2);
+	print_point(intersection);
 }
 
 void test_segment_precedes() {
@@ -1019,6 +996,8 @@ void test_segment_precedes() {
 	const struct Rational ix0 = {2,1};
 
 	CheckTest("Erreur dans cas intersection Segment Precedes", !segment_precedes(isegment1, isegment2, ix0));
+
+
 }
 
 void tests_geometry() {
@@ -1568,6 +1547,8 @@ void test_tree_remove() {
 	struct tree_t *t2 = new_tree();
 	struct tree_t *t3 = new_tree();
 	struct tree_t *t4 = new_tree();
+	struct tree_t *t5 = new_tree();
+	struct tree_t *t6 = new_tree();
 	tree_insert(t1,key1,i1,intSmallerThan);
 	tree_insert(t1,key2,i2,intSmallerThan);
 	tree_insert(t1,key3,i3,intSmallerThan);
@@ -1589,6 +1570,19 @@ void test_tree_remove() {
 	tree_insert(t4,key4,i4,intSmallerThan);
 	CheckTest("Exception found in test_tree_remove1",tree_remove(t1,key1,intSmallerThan)!=i1);
 	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t1),get_root(t4))!=1);
+	tree_insert(t5,key1,i1,intSmallerThan);
+	tree_insert(t5,key2,i2,intSmallerThan);
+	tree_insert(t5,key3,i3,intSmallerThan);
+	tree_insert(t5,key4,i4,intSmallerThan);
+	printf("ici\n");
+	view_tree(t5,viewInt,viewInt);
+	tree_remove(t5,key1,intSmallerThan);
+	tree_remove(t5,key2,intSmallerThan);
+	tree_remove(t5,key3,intSmallerThan);
+	tree_remove(t5,key4,intSmallerThan);
+	printf("iciiii\n");
+	view_tree(t5,viewInt,viewInt);
+	CheckTest("Exception found in test_tree_remove2", compare_tree(get_root(t6),get_root(t5))!=1);
 }
 
 void test_tree() {
@@ -1615,6 +1609,7 @@ void test_tree() {
 	test_tree_increase_size();
 	test_decrease_list_size();
 	test_set_root();
+	test_view_tree();
 	test_tree_find_min();
 	test_tree_find_max();
 	test_tree_find_node();
@@ -1637,6 +1632,7 @@ void test_ottoman() {
 	view_list(segments, print_segment);
 	printf("\ntests_ottoman\n");
 	struct list_t *intersection = BentleyOttmann(segments);
+	view_list(intersection,print_point);
 }
 
 void test_event_setget() {

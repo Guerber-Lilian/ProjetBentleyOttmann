@@ -163,7 +163,7 @@ static void view_tree_inorder(struct tree_node_t * curr, void (*viewKey)(const v
 	printf(",");
 	if (viewData != NULL)
 		viewData(curr->data);
-	printf("}\n");
+	printf("}");
 	view_tree_inorder(curr->right, viewKey, viewData);
 }
 
@@ -188,15 +188,7 @@ void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void 
 //voir cour algo
 static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data,
 							int (*precedes)(const void *, const void *)) {
-	/*if (*curr == NULL)
-		*curr = new_tree_node(key, data);
-	else {
-		if (precedes(key, (*curr)->key))
-			insert_tree_node(&(*curr)->left, key, data, precedes);
-		else
-			insert_tree_node(&(*curr)->right, key, data, precedes);
-	}
-	*/
+
 	struct tree_node_t *temp;
 	if(*curr==NULL)
 		*curr=new_tree_node(key,data);
@@ -237,18 +229,7 @@ struct tree_node_t * tree_find_max(struct tree_node_t * curr) {
 
 struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	/*struct tree_node_t *currTemp = curr;
 
-	while (currTemp != NULL) {
-		if (currTemp->key == key)
-			return currTemp;
-		if(precedes(key,currTemp->key))
-			currTemp = currTemp->left;
-		else
-			currTemp = currTemp->right;
-	}
-	return NULL;
-	*/
 	struct tree_node_t *ng=NULL;
 	struct tree_node_t *nd=NULL;
 	if(precedes(key,get_tree_node_key(curr))&&get_left(curr)!=NULL)
@@ -286,64 +267,11 @@ struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void
 		return tree_find_max(get_left(curr));
 	return NULL;
 
-	/*struct tree_node_t *tg =NULL;
-	struct tree_node_t *td = NULL;
-	if(get_left(curr)!=NULL)
-		tg = tree_find_predecessor(get_left(curr),key,precedes);
-	if(get_right(curr)!=NULL)
-		td = tree_find_predecessor(get_right(curr),key,precedes);
-	if(td==NULL&&tg==NULL) {
-		if(precedes(get_tree_node_key(curr),key))
-			return curr;
-	}
-	if(precedes(get_tree_node_key(curr),key)&&(get_tree_node_key(curr)>tg||get_tree_node_key(curr)>td))
-		return curr;
-	if(tg!=NULL)
-		return tg;
-	if(td!=NULL)
-		return td;
-	return NULL;
-	*/
 }
 
 struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	/*struct tree_node_t *tg =NULL;
-	struct tree_node_t *td = NULL;
-	if(get_left(curr)!=NULL)
-		tg = tree_find_successor(get_left(curr),key,precedes);
-	if(get_right(curr)!=NULL)
-		td = tree_find_successor(get_right(curr),key,precedes);
-	if(td==NULL&&tg==NULL) {
-		if(precedes(key,get_tree_node_key(curr)))
-			return curr;
-	}
-	if(precedes(key,get_tree_node_key(curr))&&(get_tree_node_key(curr)>tg||get_tree_node_key(curr)>td))
-		return curr;
-	if(tg!=NULL)
-		return tg;
-	if(td!=NULL)
-		return td;
-	return NULL;
-	*/
-	/*struct tree_node_t *tg =NULL;
-	struct tree_node_t *td = NULL;
-	if(precedes(get_tree_node_key(curr),key)&&get_left(curr)!=NULL)
-		tg = tree_find_successor(get_left(curr),key,precedes);
-	if(precedes(key,get_tree_node_key(curr))&&get_right(curr)!=NULL)
-		td = tree_find_successor(get_right(curr),key,precedes);
-	if(td==NULL&&tg==NULL) {
-		if(precedes(key,get_tree_node_key(curr)))
-			return curr;
-	}
-	if(precedes(key,get_tree_node_key(curr))&&(get_tree_node_key(curr)<tg||get_tree_node_key(curr)<td))
-		return curr;
-	if(tg!=NULL)
-		return tg;
-	if(td!=NULL)
-		return td;
-	return NULL;
-	*/
+
 	struct tree_node_t *tg =NULL;
 	struct tree_node_t *td = NULL;
 	if(precedes(key,get_tree_node_key(curr))&&get_left(curr)!=NULL)
@@ -378,20 +306,8 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
  */
 static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
-	/*void *datatemp = NULL;
-	if(key==get_tree_node_key(*curr)) {
-		datatemp = get_tree_node_data(*curr);
-		free(*curr);
-		return get_tree_node_data(datatemp);
-	}
-	if(precedes(key,get_tree_node_key(*curr)))
-		return remove_tree_node(&(*curr)->left,key,precedes);
-	if(!precedes(key,get_tree_node_key(*curr)))
-		return remove_tree_node(&(*curr)->right,key,precedes);
-	*/
 	struct tree_node_t *temp;
 	void *data;
-
 	if(precedes(key,get_tree_node_key(*curr))&&get_left(*curr)!=NULL) {
 		temp=get_left(*curr);
 		data = remove_tree_node(&temp,key,precedes);
@@ -407,19 +323,24 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 
 	data=get_tree_node_data(*curr);
 
-	if(get_tree_node_key(*curr)==key) {
+	if(!precedes(get_tree_node_key(*curr),key)&&!precedes(key,get_tree_node_key(*curr))) {
 		if(get_left(*curr)==NULL&&get_right(*curr)==NULL) {
 			free(*curr);
 			*curr=NULL;
 			return data;
 		}
 		if(get_left(*curr)!=NULL&&get_right(*curr)!=NULL) {
+
 			struct tree_node_t *successor = tree_find_successor(*curr, key, precedes);
+
 			temp = get_right(*curr);
-			remove_tree_node(&temp, get_tree_node_key(successor), precedes);
+
 			set_tree_node_data(*curr, get_tree_node_data(successor));
 			set_tree_node_key(*curr, get_tree_node_key(successor));
+
+			remove_tree_node(&temp, get_tree_node_key(successor), precedes);
 			set_right(*curr, temp);
+
 			return data;
 		}
 
@@ -437,13 +358,14 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 			return data;
 		}
 	}
+	printf("oups! problème!");
 	return NULL;
 }
 
 // NB : Utiliser la fonction récursive remove_tree_node.
 void * tree_remove(struct tree_t * T, void * key, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
-	struct tree_node_t *root = get_root(T);
+	struct tree_node_t **root = &T->root;
 	decrease_tree_size(T);
-	return remove_tree_node(&root,key,precedes);
+	return remove_tree_node(root, key, precedes);
 }

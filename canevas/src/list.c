@@ -270,11 +270,11 @@ void *list_remove_node(struct list_t *L, struct list_node_t *node) {
 
 struct list_node_t *list_find_node(struct list_t *L, void *data) {
     assert(L);
-    struct list_node_t *findNode = L->head;
+    struct list_node_t *findNode = get_list_head(L);
     while (findNode != NULL) {
-        if (findNode->data == data)
+        if (get_list_node_data(findNode) == data)
             return findNode;
-        findNode = findNode->successor;
+        findNode = get_successor(findNode);
     }
     return NULL;
 }
