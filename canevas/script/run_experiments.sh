@@ -48,13 +48,12 @@ for i in $(ls -v $dir); do
   nbrSeg=$(echo "$i" | cut -f 1 -d -)
   range=$(echo "$i" | cut -f 2 -d -)
   nrInst=$(echo "$i" | cut -f 3 -d -)
-  output=$(./expe "$dir/$i")
-  #output=$(./expe "$dir/$i" 2>/dev/null)
-  #if [[ $? -ne 0 ]]; then
-  #  output="N/A N/A"
-  #fi
+
+  output=$(./expe "$dir/$i" 2>/dev/null)
+  if [[ $? -ne 0 ]]; then
+    output="N/A N/A"
+  fi
 
 
-  echo "$nbrSeg $range $nrInst $output"
-  #>> "$out_filename"
+  echo "$nbrSeg $range $nrInst $output" >> "$out_filename"
 done

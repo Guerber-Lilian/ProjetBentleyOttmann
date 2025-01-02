@@ -198,7 +198,7 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 			insert_tree_node(&temp,key,data,precedes);
 			set_left(*curr,temp);
 		}
-		if(precedes(get_tree_node_key(*curr),key)) {
+		else {
 			temp= get_right(*curr);
 			insert_tree_node(&temp,key,data,precedes);
 			set_right(*curr,temp);
@@ -245,6 +245,18 @@ struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key,
 	if(nd!=NULL)
 		return nd;
 	return NULL;
+	//bon je sais que sa fonctionne au dessus mais c'est un peu illisible?
+
+	/*if (curr == NULL)
+		return NULL;
+
+	if (get_tree_node_key(curr) == key)
+		return curr;
+
+	if (precedes(key, get_tree_node_key(curr)))
+		return tree_find_node(get_left(curr), key, precedes);
+	else
+		return tree_find_node(get_right(curr), key, precedes);*/
 }
 
 struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {

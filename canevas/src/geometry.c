@@ -102,16 +102,17 @@ int segment_precedes(const struct Segment *s1, const struct Segment *s2, struct 
 
     struct Rational a = rdiv( rsub(s1->endpoint1->y, s1->endpoint2->y), rsub(s1->endpoint1->x, s1->endpoint2->x)); // a = y1-y2/x1-x2
     struct Rational b = rsub(s1->endpoint1->y, rmul(a, s1->endpoint1->x)); // y = ax + b ==> b = y - ax
-    struct Rational y1=rmul(a,x0);
-    y1=radd(y1,b);
+    struct Rational y1=radd(rmul(a,x0),b);
+
+
     struct Rational c = rdiv(rsub(s2->endpoint1->y, s2->endpoint2->y),rsub(s2->endpoint1->x, s2->endpoint2->x)); // c = y1-y2/x1-x2
     struct Rational d = rsub(s2->endpoint1->y, rmul(c, s2->endpoint1->x)); // y = cx + d ==> d = y - cx
-    struct Rational y2=rmul(c,x0);
-    y1=radd(y1,d);
+    struct Rational y2=radd(rmul(c,x0),d);
+
 
     if (eq(y1, y2)) {
         struct Rational casSpecial = {1,100};
-        return segment_precedes(s1, s2, rsub(x0, casSpecial));
+        return segment_precedes(s1, s2, radd(x0, casSpecial));
     }
 
     return gt(y1,y2);
