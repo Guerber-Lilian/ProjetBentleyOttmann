@@ -449,23 +449,7 @@ void test_set_list_tail() {
 	CheckTest("Exception found in test_set_list_head", L->tail!=n2);
 
 }
-/*void test_list_insert_first(struct list_t * L, void * data) {
-	unsigned size=L->size;
-	struct list_node_t *stockhead = L->head;
-	list_insert_first(L,data);
-	if(size+1!=L->size)
-		ShowMessage("Exception found in test_insert_first1",1);
-	if(L->size==1) {
-		if(L->head!=L->tail)
-			ShowMessage("Exception found in test_insert_first2",1);
-	}
-	if(L->head->data!=data)
-		ShowMessage("Exception found in test_insert_first3",1);
-	if(L->head->successor!=stockhead)
-		ShowMessage("Exception found in test_insert_first4",1);
-	if(L->head->predecessor!=NULL)
-		ShowMessage("Exception found in test_insert_first5",1);
-}*/
+
 void test_list_insert_first() {
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
@@ -494,23 +478,7 @@ void test_list_insert_first() {
 	CheckTest("Exception found in test_remove_first5", compare_lists(L, (void*) tab, 3) == 0);
 
 }
-/*void test_list_insert_lastt(struct list_t * L, void * data) {
-	unsigned size=L->size;
-	struct list_node_t *stocktail = L->tail;
-	list_insert_last(L,data);
-	if(size+1!=L->size)
-		ShowMessage("Exception found in test_insert_last",1);
-	if(L->size==1) {
-		if(L->head!=L->tail)
-			ShowMessage("Exception found in test_insert_last2",1);
-	}
-	if(L->tail->data!=data)
-		ShowMessage("Exception found in test_insert_last3",1);
-	if(L->tail->predecessor!=stocktail)
-		ShowMessage("Exception found in test_insert_last4",1);
-	if(L->tail->successor!=NULL)
-		ShowMessage("Exception found in test_insert_last5",1);
-}*/
+
 void test_list_insert_after(){
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
@@ -962,16 +930,6 @@ void tests_geometry_intersection() {
 	struct Point *nintersectionVoulue = new_point(nxInter, nyInter);
 
 	CheckTest("Intersection invalide pour point non simplifié", !compare_Point(intersection, nintersectionVoulue));
-
-	// CAS INTERSECTION BEGIN
-	// Point 1 = -1,4; Point 2 = 3,0 ==> Segment 1 // Point 1 = 0,5/2; Point 2 = 8,1 ==> Segment 2
-	const struct Rational bx1 = {-1,1}, by1 = {4,1}, bx2 = {3,1}, by2 = {0,1}, bx3 = {0,1}, by3 = {5,2}, bx4 = {8,1}, by4 = {1,1};
-	struct Point *bPoint1 = new_point(bx1,by1), *bPoint2 = new_point(bx2,by2), *bPoint3 = new_point(bx3,by3), *bPoint4 = new_point(bx4,by4);
-	struct Segment *bSegment1 = new_segment(bPoint1,bPoint2), *bSegment2 = new_segment(bPoint3,bPoint4);
-
-	printf("\nVa niquer ta mère\n");
-	intersection = get_intersection_point(bSegment1, bSegment2);
-	print_point(intersection);
 }
 
 void test_segment_precedes() {
@@ -1017,48 +975,6 @@ void tests_geometry() {
 	printf("==============================\n");
 }
 
-///////////////////////////////////////////////////////////////////////
-////////////////////////// INTERSECTION ///////////////////////////////
-///////////////////////////////////////////////////////////////////////
-void test_file_input() {
-	struct list_t *segment=load_segments("data/input");
-	view_list(segment,print_segment);
-}
-void test_file_output() {
-	struct Rational * i4 = malloc(sizeof(struct Rational));
-	struct Rational * i5 = malloc(sizeof(struct Rational));
-	struct Rational * i6 = malloc(sizeof(struct Rational));
-	set_numerator(i4,6);
-	set_denominator(i4,9);
-	set_numerator(i5,60986);
-	set_denominator(i5,9442794892);
-	set_numerator(i6,609865047);
-	set_denominator(i6,9442799294);
-	struct Point *p1 = new_point(*i4,*i5);
-	struct Point *p2 = new_point(*i5,*i6);
-	struct Point *p3 = new_point(*i4,*i6);
-	struct list_t *L2=new_list();
-	list_insert_last(L2, p1);
-	list_insert_last(L2, p2);
-	list_insert_last(L2, p3);
-	save_intersections("test",L2);
-}
-void test_all_pairs() {
-	struct list_t *segment_input=load_segments("data/input");
-	struct list_t *segment_output=all_pairs(segment_input);
-	save_intersections("intersect",segment_output);
-}
-
-void tests_intersection() {
-	printf("==============================\n");
-	printf("     Tests Intersection\n");
-	printf("==============================\n");
-	printf("Test file input : \n");
-	test_file_input();
-	test_file_output();
-	test_all_pairs();
-	printf("\n==============================\n");
-}
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// TREE /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
@@ -1389,7 +1305,7 @@ void test_view_tree() {
 	tree_insert(t1,key1,i1,intSmallerThan);
 	tree_insert(t1,key2,i2,intSmallerThan);
 	tree_insert(t1,key3,i3,intSmallerThan);
-	view_tree(t1,viewInt,viewInt);
+	view_tree(t1,viewInt,viewInt); printf("\n");
 }
 
 void test_tree_find_min() {
@@ -1622,31 +1538,78 @@ void test_tree() {
 	printf("==============================\n");
 }
 
+
 ///////////////////////////////////////////////////////////////////////
-///////////////////////////// OTTOMAN /////////////////////////////////
+////////////////////////// INTERSECTION ///////////////////////////////
 ///////////////////////////////////////////////////////////////////////
+void test_file_input() {
+	struct list_t *segment=load_segments("data/input");
+	view_list(segment,print_segment); printf("\n\n");
+}
+void test_file_output() {
+	struct Rational * i4 = malloc(sizeof(struct Rational));
+	struct Rational * i5 = malloc(sizeof(struct Rational));
+	struct Rational * i6 = malloc(sizeof(struct Rational));
+	set_numerator(i4,6);
+	set_denominator(i4,9);
+	set_numerator(i5,60986);
+	set_denominator(i5,9442794892);
+	set_numerator(i6,609865047);
+	set_denominator(i6,9442799294);
+	struct Point *p1 = new_point(*i4,*i5);
+	struct Point *p2 = new_point(*i5,*i6);
+	struct Point *p3 = new_point(*i4,*i6);
+	struct list_t *L2=new_list();
+	list_insert_last(L2, p1);
+	list_insert_last(L2, p2);
+	list_insert_last(L2, p3);
+	save_intersections("test",L2);
+}
+void test_all_pairs() {
+	struct list_t *segment_input=load_segments("data/input");
+	struct list_t *segment_output=all_pairs(segment_input);
+	printf("Output Glouton : \n"); view_list(segment_output, print_point); printf("\n\n");
+}
 
 void test_ottoman() {
 	struct list_t *segments = load_segments("data/input");
-	printf("segments de base\n");
-	view_list(segments, print_segment);
-	printf("\ntests_ottoman\n");
 	struct list_t *intersection = BentleyOttmann(segments);
-	view_list(intersection,print_point);
+	printf("Output Ottoman : \n");
+	view_list(intersection,print_point); printf("\n\n");
 }
 
-void test_event_setget() {
-	struct Rational x1 = {1,2}, y1 = {3,4}, x2 = {5,6}, y2 = {7,8};
-	struct Segment *s1 = new_segment(new_point(x1, y1), new_point(x2, y2));
-	struct Event *event1 = new_event(0, get_endpoint1(s1), s1, NULL);
+void test_viabilite() {
+	struct list_t *segment_input=load_segments("data/input");
+	struct list_t *segment_glouton=all_pairs(segment_input);
+	struct list_t *segment_ottoman=BentleyOttmann(segment_input);
 
-	CheckTest("Erreur dans event_setget event1", get_event_point(event1) != new_point(x1,y1));
+	CheckTest("Erreur dans test_viabilite", get_list_size(segment_glouton) != get_list_size(segment_ottoman));
+	delete_list(segment_glouton, free);
+	delete_list(segment_ottoman, free);
+
+	segment_input = load_segments("script/collection/20-200-1");
+	segment_glouton = all_pairs(segment_input);
+	segment_ottoman = BentleyOttmann(segment_input);
+	CheckTest("Erreur dans test_viabilite", get_list_size(segment_glouton) != get_list_size(segment_ottoman));
+}
+
+void tests_intersection() {
+	printf("==============================\n");
+	printf("     Tests Intersection\n");
+	printf("==============================\n");
+	printf("Test file input : \n");
+	test_file_input();
+	test_file_output();
+	test_all_pairs();
+	test_ottoman();
+	test_viabilite();
+	printf("==============================\n");
 }
 
 
-void tests_ottoman() {
 
-}
+
+
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
@@ -1663,8 +1626,6 @@ int main() {
 	test_tree();
 	//tests_intersection
 	tests_intersection();
-	//test_ottoman
-	test_ottoman();
 
 	return 0;
 }
