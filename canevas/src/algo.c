@@ -133,7 +133,11 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 
 	return event_tree;
 }
-
+static int compare_Point(struct Point *p1, struct Point *p2) {
+	if (eq(get_x(p1), get_x(p2)) && eq(get_y(p1), get_y(p2)))
+		return 1;
+	return 0;
+}
 /**
  * Vérifie si les segments \p s1 et \p s2 s'intersectent après la position de
  * l'événement \p event . Si oui et si cette intersection n'est pas détectée
@@ -152,15 +156,32 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(event);
 	assert(events);
 	assert(intersections);
+	printf("\nce que je compare \n");
+	print_segment(s1);
+	print_segment(s2);
 	struct Point *point_intersection = get_intersection_point(s1, s2);
+	if(point_intersection!=NULL) {
+		printf("le point est la");
+		print_point(point_intersection);
+	}
 	if (point_intersection == NULL)
 		return;
-
-	if (point_precedes(get_event_point(event), point_intersection)) {
-		tree_insert(events, point_intersection, new_event(0, point_intersection, s1, s2), point_precedes);
+	printf("on vas m'inserer");
+	print_point(point_intersection);
+	printf("\n dans cette liste\n");
+	view_list(intersections,print_point);
+	struct list_node_t *findNode = get_list_head(intersections);
+	while (findNode != NULL) {
+		if (compare_Point(get_event_point(event), point_intersection))
+			break;
+		findNode = get_successor(findNode);
+	}
+	if (findNode == NULL) {
 		list_insert_first(intersections, point_intersection);
 	}
-
+	if (point_precedes(get_event_point(event), point_intersection)) {
+		tree_insert(events, point_intersection, new_event(0, point_intersection, s1, s2), point_precedes);
+	}
 }
 
 /**
@@ -186,18 +207,34 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 	struct Segment *s2=get_event_segment2(event);
 	struct list_node_t *node1 = list_find_node(status,s1);
 	struct list_node_t *node2 = list_find_node(status,s2);
-
+	printf("\nsegments1\n");
+	print_segment(get_list_node_data(node1));
+	printf("\nsegments2\n");
+	print_segment(get_list_node_data(node2));
+	printf("\nici1\n");
+	if(get_predecessor(node1)!=NULL)
+		print_segment(get_list_node_data(get_predecessor(node1)));
+	printf("\nici2\n");
+	if(get_successor(node2)!=NULL)
+		print_segment(get_list_node_data(get_successor(node2)));
 	if(node1 == NULL || node2 == NULL)
 		ShowMessage("Erreur dans handle_intersection_event, segment non existant", 1);
 
 	list_swap_nodes_data(node1,node2);
-
+	printf("\nici3\n");
+	if(get_predecessor(node2)!=NULL)
+		print_segment(get_list_node_data(get_predecessor(node2)));
+	printf("\nici4\n");
+	if(get_successor(node1)!=NULL)
+		print_segment(get_list_node_data(get_successor(node1)));
 	if(get_predecessor(node2)!=NULL)
 		test_and_set_intersection(get_list_node_data(get_predecessor(node2)),get_list_node_data(node2),event,events,intersections);
-
+	if(get_successor(node2)!=NULL)
+		test_and_set_intersection(get_list_node_data(get_successor(node2)),get_list_node_data(node2),event,events,intersections);
 	if(get_successor(node1)!=NULL)
 		test_and_set_intersection(get_list_node_data(get_successor(node1)),get_list_node_data(node1),event,events,intersections);
-
+	if(get_predecessor(node1)!=NULL)
+		test_and_set_intersection(get_list_node_data(get_predecessor(node1)),get_list_node_data(node1),event,events,intersections);
 	tree_remove(events,get_event_point(event),point_precedes);
 }
 

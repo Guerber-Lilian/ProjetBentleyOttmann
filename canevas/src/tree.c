@@ -381,14 +381,12 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 	struct tree_node_t *temp;
 	void *data;
 	if(precedes(key,get_tree_node_key(*curr))&&get_left(*curr)!=NULL) {
-		printf("lol");
 		temp=get_left(*curr);
 		data = remove_tree_node(&temp,key,precedes);
 		set_left(*curr,temp);
 		return data;
 	}
 	if(precedes(get_tree_node_key(*curr),key)&&get_right(*curr)!=NULL) {
-		printf("lol");
 		temp=get_right(*curr);
 		data = remove_tree_node(&temp,key,precedes);
 		set_right(*curr,temp);
@@ -399,14 +397,12 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 
 	if(!precedes(get_tree_node_key(*curr),key)&&!precedes(key,get_tree_node_key(*curr))) {
 		if(get_left(*curr)==NULL&&get_right(*curr)==NULL) {
-			printf("lol1");
 			data=get_tree_node_data(*curr);
 			free(*curr);
 			*curr=NULL;
 			return data;
 		}
 		if(get_left(*curr)!=NULL&&get_right(*curr)!=NULL) {
-			printf("lol");
 			struct tree_node_t *successor = tree_find_successor(*curr, key, precedes);
 			temp = get_right(*curr);
 			set_tree_node_data(*curr, get_tree_node_data(successor));
@@ -417,7 +413,6 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 		}
 
 		if(get_left(*curr)==NULL) {
-			printf("lol");
 			temp=get_right(*curr);
 			data=get_tree_node_data(*curr);
 			free(*curr);
@@ -426,7 +421,6 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 		}
 
 		if(get_right(*curr)==NULL) {
-			printf("lol");
 			temp=get_left(*curr);
 			data=get_tree_node_data(*curr);
 			free(*curr);
